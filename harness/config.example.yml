@@ -1,0 +1,117 @@
+# Improvement-loop harness configuration (example)
+#
+# Copy this file into your adjacent institution workspace and fill it in. It
+# configures one run of the loop described in run-loop.md: which model plays each
+# loop role, how large the tuning and held-out samples are, how the loop decides
+# to scale, and where to read and write.
+#
+# Boundary with the application profile: the institution's application-profile.json
+# is the canonical declaration of review_threshold and controlled_vocabularies
+# (in priority order). The harness reads those from the profile at run time. The
+# review_threshold and vocabulary_priority keys below are included so a run is
+# self-describing and so the example is complete, but the profile is the source of
+# truth; if they disagree, the profile wins. See:
+#   ../schemas/application-profile.schema.json
+#   ../docs/the-improvement-loop.md
+
+# --- Models per loop role -----------------------------------------------------
+# Keys mirror the run-manifest "models" object so the manifests this run emits stay
+# schema-valid. See ../schemas/run-manifest.schema.json.
+#   - orchestration: the frontier model. Plans the run, reads clustered failures,
+#     and authors prompt, skill, and agent changes. Spent only on the small sample.
+#   - generation: the cost-effective model that does the per-work volume generation.
+#   - refinement: the frontier model that writes the changeset in the refine phase
+#     (typically the same as orchestration).
+#   - local_only: set true to keep a sensitive collection in-house. When true, point
+#     generation at a local open-weight endpoint id (and orchestration/refinement at
+#     a local endpoint as well) so nothing is sent to an external API. The run
+#     manifest records this, and each record's provenance carries local_only: true.
+models:
+  orchestration: claude-opus-4-8
+  refinement: claude-opus-4-8
+  generation: claude-sonnet-4-6
+  # A smaller cost-effective model is reasonable where the routed fields are
+  # simple; raise it back up if a field's pass rate lags.
+  # generation: claude-haiku-4-5
+  local_only: false
+
+  # Local-only example for sensitive collections (nothing leaves the building).
+  # Model is a parameter: name the local endpoint id your workspace serves. Do not
+  # assume a specific open-weight model; use whatever local endpoint you run.
+  # orchestration: local/<your-local-endpoint-id>
+  # refinement:    local/<your-local-endpoint-id>
+  # generation:    local/<your-local-endpoint-id>
+  # local_only: true
+
+# --- Review threshold ---------------------------------------------------------
+# The institution's review-policy gate and the loop's optimization target. It is
+# NOT a Notch8 contractual guarantee. Canonical home is the application profile's
+# review_threshold.per_record_pass_rate; restated here for a self-describing run.
+review_threshold:
+  per_record_pass_rate: 0.90   # e.g. Oregon State's roughly-90% needs-no-modification bar
+  rationale: "Below this, institutional policy is full-dataset human review."
+
+# --- Sample sizes -------------------------------------------------------------
+# tuning sample: refined against across rounds (phases 2 to 5).
+# held-out sample: disjoint, reserved at seed, never tuned against; used only in
+# the confirm-on-held-out phase (phase 6). Keep the two disjoint.
+sample:
+  size: 30          # tuning sample, small and representative
+held_out:
+  size: 30          # disjoint held-out sample for confirmation
+
+# --- Loop control -------------------------------------------------------------
+loop:
+  max_rounds: 5        # stop and revisit the profile or fit if still below threshold
+  confirm_margin: 0.02 # held-out per-record rate must clear the threshold by this margin to scale
+
+# --- Scale phase --------------------------------------------------------------
+# After the held-out sample clears, policy permits sampled review of the full run.
+scale:
+  # Illustrative. On a first run, hand-check the first 25 records before generating
+  # the rest of any batch (see run-loop.md, phase 2).
+  first_batch_sanity_check: 25
+  review_sample_size: 50   # sampled review of the large run
+
+# --- Vocabulary priority ------------------------------------------------------
+# Controlled vocabularies in priority order, with the field they govern. Canonical
+# home is the application profile's controlled_vocabularies; restated here so the
+# run is self-describing. Community and local vocabularies belong here, not only the
+# national authorities. Endpoints feed the deterministic authority-resolution stage.
+vocabulary_priority:
+  - name: LCSH
+    applies_to: [subjects]
+    endpoint: https://id.loc.gov/authorities/subjects
+  - name: FAST
+    applies_to: [subjects]
+    endpoint: https://id.loc.gov/authorities/fast
+  - name: Getty AAT
+    applies_to: [medium_technique, type, genre_form]
+    endpoint: https://vocab.getty.edu/aat
+  - name: Getty TGN
+    applies_to: [spatial, depicted_entities]
+    endpoint: https://vocab.getty.edu/tgn
+  - name: LCNAF
+    applies_to: [creator, depicted_entities]
+    endpoint: https://id.loc.gov/authorities/names
+  - name: VIAF
+    applies_to: [creator, depicted_entities]
+    endpoint: https://viaf.org
+  - name: LCGFT
+    applies_to: [genre_form]
+    endpoint: https://id.loc.gov/authorities/genreForms
+  - name: Homosaurus
+    applies_to: [subjects]
+    endpoint: https://homosaurus.org
+    scope_note: "Prefer for LGBTQ+ subjects where it describes the work more precisely than LCSH or FAST."
+
+# --- Paths --------------------------------------------------------------------
+# Relative to the adjacent institution workspace. The application profile and any
+# local overrides compose with this repo's shared assets; overrides win.
+paths:
+  application_profile: ./application-profile.json
+  works: ./works/
+  context: ./context/
+  overrides: ./overrides/
+  runs: ./runs/        # run manifests, review feedback, pass-rate history
+  output: ./output/    # export-ready records and provenance sidecars

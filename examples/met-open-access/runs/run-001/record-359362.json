@@ -1,0 +1,123 @@
+{
+  "item_id": "359362",
+  "target_schema": "Dublin Core + VRA Core",
+  "collection_context": {
+    "repository": "The Metropolitan Museum of Art",
+    "collection": "Met Open Access (CC0)",
+    "series": null,
+    "subseries": null,
+    "is_part_of": null,
+    "accession": null,
+    "source_metadata": {
+      "source": "Met Collection API, object 359362",
+      "method": "image-only generation; the human catalog record was withheld until after the AI record was written (benchmark method)"
+    }
+  },
+  "fields": {
+    "title": {
+      "value_id": "title",
+      "value": "Landscape",
+      "confidence": "medium",
+      "basis": "generic descriptive title; no inscribed title visible",
+      "authority_status": "n/a"
+    },
+    "description": {
+      "value_id": "description",
+      "value": "An atmospheric landscape of rolling hills with a pale winding path at right, rendered in soft greens, blues, lavenders, and earth tones. A signature reading 'Degas' appears in red at lower left.",
+      "confidence": "high",
+      "basis": "directly visible"
+    },
+    "creator": {
+      "value_id": "creator",
+      "value": "Edgar Degas",
+      "confidence": "high",
+      "basis": "signature 'Degas' legible at lower left; handling consistent with Degas's late color monotypes and pastels",
+      "vocabulary": "LCNAF/VIAF",
+      "authority_candidate": "Degas, Edgar, 1834-1917",
+      "authority_status": "needs_verification",
+      "authority_uri": null
+    },
+    "date": {
+      "value_id": "date",
+      "value": "ca. 1890-1895",
+      "confidence": "medium",
+      "basis": "Degas's landscape monotype series dates to the early-to-mid 1890s",
+      "normalized": "1890/1895",
+      "authority_status": "n/a"
+    },
+    "type": {
+      "value_id": "type",
+      "value": "still image",
+      "confidence": "high",
+      "basis": "two-dimensional work on paper",
+      "authority_status": "n/a"
+    },
+    "genre_form": [
+      {
+        "value_id": "genre_form.01",
+        "value": "monotypes",
+        "confidence": "medium",
+        "basis": "surface and tonal handling are consistent with a monotype process",
+        "vocabulary": "AAT",
+        "authority_status": "needs_verification"
+      },
+      {
+        "value_id": "genre_form.02",
+        "value": "landscapes",
+        "confidence": "high",
+        "basis": "the work is a landscape",
+        "vocabulary": "LCGFT",
+        "authority_status": "needs_verification"
+      }
+    ],
+    "subjects": [
+      {
+        "value_id": "subjects.01",
+        "value": "Landscapes",
+        "confidence": "high",
+        "basis": "primary subject is a landscape view",
+        "vocabulary": "LCSH/FAST",
+        "authority_status": "needs_verification"
+      },
+      {
+        "value_id": "subjects.02",
+        "value": "Hills",
+        "confidence": "medium",
+        "basis": "rolling hills are the dominant motif",
+        "vocabulary": "LCSH",
+        "authority_status": "needs_verification"
+      }
+    ],
+    "medium_technique": {
+      "value_id": "medium_technique",
+      "value": "pastel over color monotype",
+      "confidence": "medium",
+      "basis": "surface and handling; confirm by object examination",
+      "vocabulary": "AAT",
+      "authority_status": "needs_verification"
+    }
+  },
+  "review_flags": [
+    "Attribution rests on the visible signature; confirm against the catalogue raisonne.",
+    "Confirm exact medium (monotype vs pastel) from object examination.",
+    "Date is a stylistic estimate; verify."
+  ],
+  "provenance": {
+    "generated_by": "claude-opus-4-8",
+    "model_role": "generation",
+    "prompt_version": "system/metadata-generation@1.0.0",
+    "skill": "describe-collection@1.0.0",
+    "agent": "field-generator",
+    "generated_date": "2026-06-21",
+    "run_id": "run-001",
+    "local_only": false,
+    "human_reviewed": true
+  },
+  "disclosure_note": "Descriptive metadata generated with the assistance of claude-opus-4-8 (system/metadata-generation@1.0.0) on 2026-06-21; reviewed and edited by a cataloguer on 2026-06-23. (PCC MARC 588-style disclosure.)",
+  "record_review": {
+    "status": "edited",
+    "passed": true,
+    "reviewer": "example-cataloguer",
+    "reviewed_at": "2026-06-23"
+  }
+}

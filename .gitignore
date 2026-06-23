@@ -1,0 +1,21 @@
+# macOS
+.DS_Store
+
+# The adjacent institution workspace is never committed to this shared repo.
+# It lives in a sibling directory (see docs/adjacent-workspace.md). Ignore it here
+# in case anyone nests it under this tree by mistake.
+*-metadata/
+
+# Python
+__pycache__/
+*.pyc
+
+# Environment / secrets
+.env
+.env.*
+
+# Editor / local
+*.log
+*.swp
+.idea/
+.vscode/

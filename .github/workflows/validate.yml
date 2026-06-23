@@ -1,0 +1,196 @@
+# Validate the shared commons on every push and pull request.
+#
+# Two jobs:
+#   1. schemas: meta-validate the schema files, then validate every JSON instance against the
+#      schema its path convention selects.
+#   2. front-matter: assert the required YAML keys on versioned prompts and on skill files.
+#
+# Illustrative and adjustable. The tool choices below are not load-bearing; swap them freely.
+# The one constraint that is load-bearing: every schema in schemas/ declares JSON Schema
+# draft 2020-12 ("$schema": ".../2020-12/schema"), so whatever validator you use MUST support
+# 2020-12. check-jsonschema (used here) does. If you switch to ajv, use its 2020 entrypoint
+# (ajv/dist/2020) plus ajv-formats; the default ajv import is draft-07 and will mis-handle these
+# schemas. The schemas are self-contained (internal $defs, no cross-file $ref), so no reference
+# resolution needs configuring.
+#
+# The instance globs tolerate an empty match on purpose: the repo is early and the example,
+# config, vocab, and run directories may not exist yet. CI should pass cleanly when there is
+# nothing to validate, and start validating instances the moment they land.
+
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  schemas:
+    name: JSON Schema validation (draft 2020-12)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # check-jsonschema supports draft 2020-12. Adjustable: any 2020-12-capable validator works.
+      - name: Install validator
+        run: pip install --quiet check-jsonschema
+
+      # 1. Meta-validate the schema files themselves: confirm each is a well-formed 2020-12 schema.
+      - name: Meta-validate schemas
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          schemas=(schemas/*.json)
+          if [ ${#schemas[@]} -eq 0 ]; then
+            echo "No schema files found under schemas/; nothing to meta-validate."
+            exit 0
+          fi
+          for s in "${schemas[@]}"; do
+            echo "Meta-validating $s"
+            check-jsonschema --check-metaschema "$s"
+          done
+
+      # 2. Validate JSON instances against the schema their path convention selects.
+      #    Path conventions (extend as the repo grows):
+      #      - any file named *record*.json or under output/ or examples/**/records/ -> metadata-record
+      #      - application-profile*.json or *profile*.json                            -> application-profile
+      #      - *review*.json or *feedback*.json                                       -> review-feedback
+      #      - *run*.json or *manifest*.json                                          -> run-manifest
+      #    Each glob tolerates an empty match (nullglob), so absent directories do not fail CI.
+      - name: Validate instances against schemas
+        run: |
+          set -euo pipefail
+          shopt -s nullglob globstar
+
+          validate_group () {
+            local schema="$1"; shift
+            local files=("$@")
+            if [ ${#files[@]} -eq 0 ]; then
+              echo "No instances for $schema yet; skipping."
+              return 0
+            fi
+            echo "Validating ${#files[@]} file(s) against $schema"
+            check-jsonschema --schemafile "$schema" "${files[@]}"
+          }
+
+          # metadata-record instances
+          validate_group schemas/metadata-record.schema.json \
+            output/**/*.json examples/**/records/**/*.json **/*record.json
+
+          # application-profile instances (the example profile, not adjacent-workspace profiles,
+          # which live outside this repo)
+          validate_group schemas/application-profile.schema.json \
+            examples/**/application-profile*.json config/*profile*.json **/application-profile.json
+
+          # review-feedback instances
+          validate_group schemas/review-feedback.schema.json \
+            examples/**/*review*.json examples/**/*feedback*.json runs/**/*review*.json
+
+          # run-manifest instances
+          validate_group schemas/run-manifest.schema.json \
+            examples/**/*manifest*.json runs/**/*manifest*.json examples/**/run-*.json
+
+      # Catch JSON that does not match any known convention but should still parse.
+      - name: Parse-check all other JSON
+        run: |
+          set -euo pipefail
+          shopt -s nullglob globstar
+          all=(schemas/*.json **/*.json)
+          if [ ${#all[@]} -eq 0 ]; then
+            echo "No JSON files found."
+            exit 0
+          fi
+          for f in "${all[@]}"; do
+            python -c "import json,sys; json.load(open(sys.argv[1]))" "$f" \
+              || { echo "Invalid JSON: $f"; exit 1; }
+          done
+
+  front-matter:
+    name: Prompt and skill front-matter lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install YAML parser
+        run: pip install --quiet pyyaml
+
+      # Asserts the required front-matter keys:
+      #   prompts/**/*.md (excluding README files) -> id, version, status; and additionally
+      #     inputs, output for the system prompt (prompts/system/**), which is the only asset
+      #     that takes the {{...}} placeholder inputs and declares a record output. Field and
+      #     modality prompts carry applies_to instead and are not required to declare inputs/output.
+      #   skills/**/SKILL.md -> name, description (name must match the directory, kebab-case)
+      # Illustrative; the key sets are the contract, the script is replaceable.
+      - name: Lint front-matter
+        run: |
+          python - <<'PY'
+          import glob, os, sys, yaml
+
+          errors = []
+
+          def front_matter(path):
+              with open(path, encoding="utf-8") as fh:
+                  text = fh.read()
+              if not text.startswith("---"):
+                  return None, "missing YAML front-matter (file must start with '---')"
+              parts = text.split("---", 2)
+              if len(parts) < 3:
+                  return None, "front-matter block is not closed with a second '---'"
+              try:
+                  data = yaml.safe_load(parts[1]) or {}
+              except yaml.YAMLError as exc:
+                  return None, f"front-matter is not valid YAML: {exc}"
+              if not isinstance(data, dict):
+                  return None, "front-matter is not a mapping"
+              return data, None
+
+          # Versioned prompts. README and similar docs carry no front-matter and are skipped.
+          for path in sorted(glob.glob("prompts/**/*.md", recursive=True)):
+              if os.path.basename(path).lower() == "readme.md":
+                  continue
+              data, err = front_matter(path)
+              if err:
+                  errors.append(f"{path}: {err}")
+                  continue
+              # Common to every prompt asset.
+              required = ["id", "version", "status"]
+              # The system prompt additionally declares its placeholder inputs and its output.
+              if path.replace(os.sep, "/").startswith("prompts/system/"):
+                  required += ["inputs", "output"]
+              for key in required:
+                  if key not in data:
+                      errors.append(f"{path}: missing required key '{key}'")
+
+          # Skills.
+          for path in sorted(glob.glob("skills/**/SKILL.md", recursive=True)):
+              data, err = front_matter(path)
+              if err:
+                  errors.append(f"{path}: {err}")
+                  continue
+              for key in ("name", "description"):
+                  if key not in data:
+                      errors.append(f"{path}: missing required key '{key}'")
+              expected = os.path.basename(os.path.dirname(path))
+              if data.get("name") and data["name"] != expected:
+                  errors.append(
+                      f"{path}: name '{data['name']}' does not match directory '{expected}'"
+                  )
+
+          if errors:
+              print("Front-matter lint failed:")
+              for e in errors:
+                  print(f"  - {e}")
+              sys.exit(1)
+          print("Front-matter lint passed.")
+          PY

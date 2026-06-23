@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/notch8/openlight/schemas/review-feedback.schema.json",
+  "title": "Review Feedback",
+  "description": "A cataloguer's per-field verdicts for one reviewed sample. The input to the pass-rate computation. Captures, per field, whether the value was accepted, edited, or rejected, the correction, and the confidence the generator had stated, so the per-record gate, the per-field rates, and the confidence-calibration check can all be computed. See docs/the-improvement-loop.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["sample_id", "reviewed_records"],
+  "properties": {
+    "sample_id": { "type": "string" },
+    "run_id": { "type": ["string", "null"], "description": "Links to the run manifest that produced these records." },
+    "held_out": { "type": "boolean", "description": "True if this is the held-out confirmation sample (not tuned against)." },
+    "reviewer": { "type": ["string", "null"] },
+    "reviewed_at": { "type": ["string", "null"] },
+    "reviewed_records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["item_id", "fields", "record_passed"],
+        "properties": {
+          "item_id": { "type": "string" },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["field", "value_id", "status", "stated_confidence"],
+              "properties": {
+                "field": { "type": "string", "description": "Field name (human-readable label), e.g. 'subjects', 'date'." },
+                "value_id": { "type": "string", "description": "Stable reference to the reviewed value, matching the value_id assigned in the record. Never an array position, so verdicts stay attributable when array order changes across re-runs." },
+                "status": { "type": "string", "enum": ["accepted", "edited", "rejected"] },
+                "stated_confidence": { "type": "string", "enum": ["high", "medium", "low"], "description": "What the generator marked, for the calibration check." },
+                "is_required": { "type": "boolean", "description": "Whether this field counts toward the per-record gate." },
+                "original": { "type": ["string", "null"] },
+                "final": { "type": ["string", "null"] },
+                "note": { "type": ["string", "null"] }
+              }
+            }
+          },
+          "record_passed": { "type": "boolean", "description": "True only when every required field is accepted with no edit. This is the per-record gate." }
+        }
+      }
+    }
+  }
+}

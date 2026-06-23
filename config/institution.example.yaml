@@ -1,0 +1,164 @@
+# yaml-language-server: $schema=../schemas/application-profile.schema.json
+#
+# ============================================================================
+# Application profile: worked example
+# ============================================================================
+#
+# This file is the only configuration the pipeline reads. It fills the visible
+# {{...}} placeholders in prompts/system/metadata-generation.v1.md, names the
+# required fields the per-record pass gate checks, and points at local context
+# and overrides. In a real install it lives in your adjacent workspace
+# (<institution>-metadata/application-profile.json or .yaml), never committed
+# to this shared repo. Copy it, rename it, and edit the values for your
+# collection.
+#
+# The schema this conforms to is schemas/application-profile.schema.json, which
+# forbids extra keys at every level. Configure by editing values and reading the
+# comments below; do not add keys the schema does not define.
+#
+# Two placeholders are filled at run time, not here: PROMPT_VERSION (stamped
+# from the prompt file's version) and DATE (the generation date). They appear in
+# each record's provenance, so do not set them in this profile.
+#
+# The example below is a plausible mid-size university special-collections
+# library running an image-first pilot on digitized photographs and ephemera.
+# ----------------------------------------------------------------------------
+
+# Fills {{INSTITUTION_NAME}}. Used verbatim in the generation prompt's opening
+# line and carried through to record provenance.
+institution_name: "Cascadia State University Special Collections & Archives"
+
+# Fills {{INSTITUTION_TYPE}}. A short noun phrase, not a sentence. The schema
+# suggests values like "university special collections library", "museum", or
+# "consortium".
+institution_type: "university special collections library"
+
+# Fills {{TARGET_SCHEMA}}. The descriptive standard the records target. Dublin
+# Core is the interoperability baseline; VRA Core adds the elements visual works
+# need (the Work / Image / Collection split). For audiovisual material the
+# classify-and-route stage adds PBCore technical fields on top of this.
+target_schema: "Dublin Core + VRA Core"
+
+# Fills {{CONTROLLED_VOCABULARIES}}, in priority order. The LLM proposes a
+# best-candidate label from these and marks it needs_verification; the
+# deterministic authority-resolution stage (stage 5) confirms the label against
+# the endpoint below and writes the verified URI. The LLM never invents URIs.
+#
+# applies_to lists the record field names this vocabulary governs. Field names
+# are exact and come from the record contract: title, description, creator,
+# date, type, genre_form, subjects, depicted_entities, spatial,
+# medium_technique, language.
+#
+# This example declares five vocabularies. Add or remove entries to match local
+# cataloguing practice; community and local schemes belong here too, not only
+# the national authorities.
+controlled_vocabularies:
+  # Topical subjects, full LCSH headings. First choice for subject work where a
+  # specialist heading exists.
+  - name: "LCSH"
+    applies_to: ["subjects"]
+    endpoint: "https://id.loc.gov/"
+    scope_note: "Primary subject authority. Prefer LCSH where an established heading fits; fall back to FAST for faceted, non-specialist subject terms."
+
+  # Faceted subjects. FAST is LCSH simplified into facets and is easier to apply
+  # and confirm, so it is the practical default for high-volume subject tagging.
+  - name: "FAST"
+    applies_to: ["subjects"]
+    endpoint: "https://www.oclc.org/research/areas/data-science/fast.html"
+    scope_note: "Faceted subject terms, well suited to AI suggestion plus human confirmation. Use when no precise LCSH heading applies or when faceted access is preferred."
+
+  # Getty Art & Architecture Thesaurus: object types, materials, techniques,
+  # styles. Governs medium/technique, genre/form, and depicted objects.
+  - name: "Getty AAT"
+    applies_to: ["medium_technique", "genre_form", "depicted_entities"]
+    endpoint: "https://www.getty.edu/research/tools/vocabularies/"
+    scope_note: "Object type, material, technique, and style. Use for medium_technique and for the form of the work itself, and for depicted objects (built structures, artifacts)."
+
+  # Getty Thesaurus of Geographic Names: places, both where the work is about
+  # and where a depicted place is.
+  - name: "Getty TGN"
+    applies_to: ["spatial", "depicted_entities"]
+    endpoint: "https://www.getty.edu/research/tools/vocabularies/"
+    scope_note: "Geographic places. Use for spatial coverage and for depicted places. Distinguish the place a work depicts from the place it was made."
+
+  # LC Name Authority File: named persons and organizations. Governs creator
+  # and any depicted, identified person or organization.
+  - name: "LCNAF"
+    applies_to: ["creator", "depicted_entities"]
+    endpoint: "https://id.loc.gov/"
+    scope_note: "Named persons and organizations. Apply only to identified names. Never assign a name to an unidentified person; describe role and setting and flag for human identification."
+
+# Fills {{DESCRIPTION_STYLE}} and {{HOUSE_STYLE_EXAMPLES}}. House style for the
+# description field, tuned to local practice. Keep it concrete; this text steers
+# every description the model writes.
+description_style:
+  # The guidance string passed into the prompt. State register, tense, length,
+  # and what to describe versus what to leave out.
+  guidance: "Factual and concise. Present tense. One to two sentences. Describe what is visibly present in the work. State medium and apparent subject; do not interpret intent, mood, or symbolism, and do not speculate about meaning. Where the work is part of a series, describe it in that context rather than as an isolated object."
+
+  # Path in your adjacent workspace to exemplar finished records the generator
+  # reads for few-shot calibration. These are your reviewed, good records, so
+  # the model matches local length and register. Optional; set null if none yet.
+  examples_path: "../cascadia-metadata/context/exemplar-records/"
+
+  # Soft cap on description length, in words. Optional; null for no cap.
+  max_length_words: 60
+
+# The fields that must be accepted with no edit for a record to pass the
+# per-record gate. Keep this list honest and minimal. Every required field
+# raises the bar multiplicatively: with ten required fields each correct 95% of
+# the time, a record passes clean only about 60% of the time, so requiring more
+# fields makes the threshold below much harder to clear. See
+# docs/the-improvement-loop.md. This example gates on the three fields the
+# institution treats as mandatory for any record to be usable.
+required_fields:
+  - "title"
+  - "description"
+  - "type"
+
+# The institution's review-policy gate and the loop's optimization target. This
+# is the institution's own bar, not a Notch8 accuracy guarantee. The pilot
+# promises the method and the transparency, not a number.
+review_threshold:
+  # Share of generated records that need no human modification, 0 to 1. The loop
+  # raises the sample's measured rate above this before the large run scales.
+  # Roughly 0.90 follows the Oregon State example.
+  per_record_pass_rate: 0.90
+  # Why the line sits where it does. Optional; null to omit.
+  rationale: "Below this bar, institutional policy is full-dataset human review, so the automation saves nothing. At or above it, policy permits sampled review of the large run."
+
+# Model selection per role. The frontier model orchestrates the loop and authors
+# refinements on the small sample; the cost-effective model does the volume
+# generation. Model is a parameter, so swap these for any provider's lineup or a
+# local endpoint id. The ids below are examples from one provider's lineup.
+model:
+  # Required. Default generation model for stage 4, the high-volume step. A
+  # cost-effective model handles per-work generation.
+  generation: "claude-sonnet-4-6"
+  # Optional. Frontier model the loop uses to orchestrate and refine prompts,
+  # skills, and agents. Spent only on the small sample, never on the large run.
+  orchestration: "claude-opus-4-8"
+  # Collections that must run on a local model with nothing sent to an external
+  # API. The classify-and-route stage forces these onto the local generation
+  # path. List collection ids or names; leave empty if none apply.
+  local_only_collections:
+    - "Restricted Tribal Materials"
+    - "Donor-Restricted Personal Papers"
+
+# Optional declaration of the collection tree so generation receives parent
+# context (hard rule 7: describe the work in its collection context). The schema
+# leaves this shape open; mirror your finding-aid hierarchy. Set null if you
+# pass collection context per run instead. See docs/collection-context.md.
+collection_hierarchy:
+  collection: "Pacific Northwest Photograph Collection"
+  series:
+    - name: "Coastal Towns, 1900-1960"
+      scope_note: "Black-and-white prints documenting Oregon and Washington coastal communities."
+    - name: "Campus Life"
+      scope_note: "University events, buildings, and student activities."
+
+# Path in your adjacent workspace to local prompt, skill, and agent overrides.
+# Local assets win over this repo's shared assets (precedence: local over
+# shared), so an institution tunes behavior without forking the toolkit. Set
+# null if you have no overrides yet.
+overrides_path: "../cascadia-metadata/overrides/"

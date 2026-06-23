@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/notch8/openlight/schemas/metadata-record.schema.json",
+  "title": "Metadata Record",
+  "description": "A first-pass descriptive metadata record for one digital work. Formalizes the output of prompts/system/metadata-generation (the benchmark-tested system prompt) and carries it through authority resolution, human review, and the improvement loop. Every value carries confidence, the basis for it, and (where controlled) an authority candidate and status. The record carries collection context (so items are described as parts of a whole, not atomized), provenance, a PCC-MARC-588-style disclosure note, review flags, and per-field and per-record review state.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["item_id", "target_schema", "fields", "provenance", "disclosure_note"],
+  "properties": {
+    "item_id": {
+      "type": "string",
+      "description": "Supplied or derived stable identifier for the work."
+    },
+    "target_schema": {
+      "type": "string",
+      "description": "The descriptive schema this record targets, e.g. 'Dublin Core', 'Dublin Core + VRA Core', 'PBCore'."
+    },
+    "collection_context": {
+      "type": "object",
+      "description": "The work's place in its collection hierarchy, captured at intake and supplied to the generation stage as evidence so the item is described as part of a cohesive collection rather than an atomized data point. Preserved through to export (for example as dcterms:isPartOf). Addresses the flattening-archival-hierarchy risk.",
+      "additionalProperties": false,
+      "properties": {
+        "repository": { "type": ["string", "null"], "description": "Owning institution or repository." },
+        "collection": { "type": ["string", "null"], "description": "Collection / fonds the work belongs to." },
+        "series": { "type": ["string", "null"] },
+        "subseries": { "type": ["string", "null"] },
+        "is_part_of": { "type": ["string", "null"], "description": "Identifier or title of the immediate parent (compound object, folder, series)." },
+        "accession": { "type": ["string", "null"], "description": "Accession or acquisition reference." },
+        "source_metadata": {
+          "type": "object",
+          "description": "Pre-existing metadata captured at intake (filename, folder path, donor notes, partial legacy record). Evidence the generator uses and the cataloguer checks. Free-form by key.",
+          "additionalProperties": true
+        }
+      }
+    },
+    "fields": {
+      "type": "object",
+      "description": "Descriptive fields. Scalar fields are a single fieldValue; subjects, genre_form, and depicted_entities are arrays of fieldValue. Field names align with the system prompt.",
+      "additionalProperties": false,
+      "properties": {
+        "title": { "$ref": "#/$defs/fieldValue" },
+        "description": { "$ref": "#/$defs/fieldValue" },
+        "creator": { "$ref": "#/$defs/fieldValue" },
+        "date": { "$ref": "#/$defs/fieldValue" },
+        "type": { "$ref": "#/$defs/fieldValue" },
+        "genre_form": { "type": "array", "items": { "$ref": "#/$defs/fieldValue" } },
+        "subjects": { "type": "array", "items": { "$ref": "#/$defs/fieldValue" } },
+        "depicted_entities": { "type": "array", "items": { "$ref": "#/$defs/fieldValue" } },
+        "spatial": { "$ref": "#/$defs/fieldValue" },
+        "medium_technique": { "$ref": "#/$defs/fieldValue" },
+        "language": { "$ref": "#/$defs/fieldValue" }
+      }
+    },
+    "review_flags": {
+      "type": "array",
+      "description": "Free-text notes, prioritized, on what a human must check. The system prompt routes anything sensitive, culturally restricted, or requiring reparative description here rather than resolving it itself.",
+      "items": { "type": "string" }
+    },
+    "provenance": {
+      "type": "object",
+      "description": "Reproducibility record. The same input plus the same versions reproduces the same output, which is what lets the disclosure note mean something.",
+      "additionalProperties": false,
+      "required": ["generated_by", "prompt_version", "generated_date", "human_reviewed"],
+      "properties": {
+        "generated_by": { "type": "string", "description": "Model id that produced the first pass, e.g. 'claude-sonnet-4-6' or a local model id." },
+        "model_role": { "type": "string", "enum": ["generation", "orchestration", "refinement"], "description": "Which loop role the model played." },
+        "prompt_version": { "type": "string", "description": "Versioned prompt id, e.g. 'system/metadata-generation@1.0.0'." },
+        "skill": { "type": ["string", "null"], "description": "Skill that ran the generation, e.g. 'describe-collection@1.0.0'." },
+        "agent": { "type": ["string", "null"], "description": "Agent that produced the record, e.g. 'field-generator'." },
+        "generated_date": { "type": "string", "description": "ISO 8601 date or datetime." },
+        "run_id": { "type": ["string", "null"], "description": "Links the record to a run manifest." },
+        "local_only": { "type": "boolean", "description": "True if generated by a local model with nothing sent to an external API (sensitive collections)." },
+        "human_reviewed": { "type": "boolean" }
+      }
+    },
+    "disclosure_note": {
+      "type": "string",
+      "description": "PCC-MARC-588-style AI-disclosure note recording model, prompt version, date, and reviewer, completed on human approval."
+    },
+    "record_review": {
+      "type": "object",
+      "description": "Per-record review state. Drives the per-record pass-rate gate: a record passes only when every required field is accepted with no edit. See review-feedback.schema.json and docs/the-improvement-loop.md.",
+      "additionalProperties": false,
+      "properties": {
+        "status": { "type": "string", "enum": ["pending", "accepted", "edited", "rejected"], "description": "Overall disposition: accepted (nothing edited), edited (any field edited, required or optional), or rejected." },
+        "passed": { "type": "boolean", "description": "The per-record gate: true when no REQUIRED field was edited or rejected, regardless of optional-field edits. A record may have status 'edited' (an optional field refined) and still pass. The institution sets required_fields to exactly the fields whose correctness defines a usable record." },
+        "reviewer": { "type": ["string", "null"] },
+        "reviewed_at": { "type": ["string", "null"] }
+      }
+    }
+  },
+  "$defs": {
+    "fieldValue": {
+      "type": "object",
+      "description": "One descriptive value with the evidence and review state the loop needs.",
+      "additionalProperties": false,
+      "required": ["value", "confidence", "basis"],
+      "properties": {
+        "value_id": { "type": "string", "description": "Stable identifier for this value, assigned at generation or intake and unchanged across re-runs, so a review verdict attaches to the same value regardless of array order. Convention: the field name for scalar fields (e.g. 'date'); the field name plus a stable suffix for array items (e.g. 'subjects.01'). Review feedback references this, never array position." },
+        "value": { "type": ["string", "null"], "description": "The value, or null when unknown. Null is correct and preferred over a fabricated guess." },
+        "confidence": { "type": "string", "enum": ["high", "medium", "low"], "description": "high = directly evident; medium = reasonable inference, should be checked; low = speculative, must be checked. Default low when uncertain." },
+        "basis": { "type": "string", "description": "Why this value, or why null. The honest accounting that makes confidence auditable." },
+        "vocabulary": { "type": ["string", "null"], "description": "Controlled vocabulary, e.g. LCSH, FAST, AAT, TGN, LCNAF, VIAF, LCGFT, Homosaurus." },
+        "authority_candidate": { "type": ["string", "null"], "description": "Best-candidate authorized label proposed by the LLM. Not an invented URI." },
+        "authority_status": { "type": "string", "enum": ["verified", "needs_verification", "n/a"], "description": "needs_verification values are resolved by the deterministic authority-resolution stage, never by the LLM." },
+        "authority_uri": { "type": ["string", "null"], "description": "Filled by the deterministic authority-resolution stage on a confirmed match." },
+        "normalized": { "type": ["string", "null"], "description": "Normalized form where applicable, e.g. EDTF for dates." },
+        "entity_type": { "type": ["string", "null"], "enum": ["person", "place", "object", "event", null], "description": "For depicted_entities." },
+        "review": {
+          "type": "object",
+          "description": "Per-field human review. status feeds the per-field pass rate; original/final capture the correction so failures attribute to the prompt and accumulate as house decisions.",
+          "additionalProperties": false,
+          "properties": {
+            "status": { "type": "string", "enum": ["pending", "accepted", "edited", "rejected"] },
+            "original": { "type": ["string", "null"] },
+            "final": { "type": ["string", "null"] },
+            "reviewer": { "type": ["string", "null"] },
+            "reviewed_at": { "type": ["string", "null"] }
+          }
+        }
+      }
+    }
+  }
+}

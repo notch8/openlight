@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/notch8/openlight/schemas/run-manifest.schema.json",
+  "title": "Run Manifest",
+  "description": "A record of one generation run: the dataset, the models per role, the prompt and skill versions, and the outcome. Makes every run reproducible and is the unit the loop iterates over. See docs/the-improvement-loop.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["run_id", "started_at", "dataset", "models", "prompt_versions"],
+  "properties": {
+    "run_id": { "type": "string" },
+    "round": { "type": ["integer", "null"], "description": "Loop round number this run belongs to." },
+    "started_at": { "type": "string" },
+    "finished_at": { "type": ["string", "null"] },
+    "dataset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sample_id", "item_count"],
+      "properties": {
+        "sample_id": { "type": "string" },
+        "item_count": { "type": "integer" },
+        "item_ids": { "type": "array", "items": { "type": "string" } },
+        "held_out": { "type": "boolean", "description": "True if this run is the held-out confirmation run." },
+        "source": { "type": ["string", "null"], "description": "Where the works came from, e.g. a collection path or dataset name." }
+      }
+    },
+    "models": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "generation": { "type": "string" },
+        "orchestration": { "type": ["string", "null"] },
+        "refinement": { "type": ["string", "null"] },
+        "local_only": { "type": "boolean", "description": "True if nothing was sent to an external API." }
+      }
+    },
+    "prompt_versions": {
+      "type": "object",
+      "description": "Versioned ids of every prompt used, e.g. {'system': 'system/metadata-generation@1.0.0'}.",
+      "additionalProperties": { "type": "string" }
+    },
+    "skill_versions": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "outcome": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "description": "Filled after review and pass-rate computation.",
+      "properties": {
+        "per_record_pass_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "per_field_pass_rates": { "type": "object", "additionalProperties": { "type": "number" } },
+        "threshold": { "type": "number" },
+        "cleared": { "type": "boolean", "description": "True if per_record_pass_rate met or exceeded the threshold on this run." },
+        "calibration_note": { "type": ["string", "null"], "description": "Whether misses concentrated in low/medium-confidence fields." },
+        "failure_clusters": { "type": "array", "items": { "type": "string" }, "description": "Where the edits concentrated, by field, prompt, agent, modality, or confidence band." }
+      }
+    },
+    "notes": { "type": ["string", "null"] }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "institution_name": "Example Visual Collections (Met Open Access demo)",
+  "institution_type": "demonstration profile for digitized visual-art objects",
+  "target_schema": "Dublin Core + VRA Core",
+  "controlled_vocabularies": [
+    { "name": "LCSH", "applies_to": ["subjects"], "endpoint": "https://id.loc.gov/", "scope_note": "Topical subjects." },
+    { "name": "FAST", "applies_to": ["subjects"], "endpoint": "https://fast.oclc.org/", "scope_note": "Faceted subject terms, paired with LCSH." },
+    { "name": "Getty AAT", "applies_to": ["genre_form", "medium_technique", "type"], "endpoint": "https://www.getty.edu/research/tools/vocabularies/aat/", "scope_note": "Object type, material, technique, and style." },
+    { "name": "Getty TGN", "applies_to": ["spatial"], "endpoint": "https://www.getty.edu/research/tools/vocabularies/tgn/", "scope_note": "Places." },
+    { "name": "LCNAF", "applies_to": ["creator", "depicted_entities"], "endpoint": "https://id.loc.gov/", "scope_note": "Named persons and organizations." },
+    { "name": "VIAF", "applies_to": ["creator", "depicted_entities"], "endpoint": "https://viaf.org/", "scope_note": "Cross-reference for named persons." },
+    { "name": "LCGFT", "applies_to": ["genre_form"], "endpoint": "https://id.loc.gov/", "scope_note": "Genre and form." }
+  ],
+  "description_style": {
+    "guidance": "Factual, concise, present tense. Describe what is visibly present. Do not interpret intent or speculate about meaning. One to three sentences.",
+    "examples_path": "context/house-style/",
+    "max_length_words": 80
+  },
+  "required_fields": ["title", "description", "type"],
+  "review_threshold": {
+    "per_record_pass_rate": 0.90,
+    "rationale": "Below this share of records needing no edit to a required field, policy is full-dataset human review. At or above it, sampled review is permitted."
+  },
+  "model": {
+    "generation": "claude-sonnet-4-6",
+    "orchestration": "claude-opus-4-8",
+    "local_only_collections": []
+  },
+  "collection_hierarchy": null,
+  "overrides_path": "overrides/"
+}

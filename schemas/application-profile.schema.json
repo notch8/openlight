@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/notch8/openlight/schemas/application-profile.schema.json",
+  "title": "Application Profile",
+  "description": "An institution's declaration of what it wants generated and how. It fills the visible {{...}} placeholders in the system prompt, names the required fields the per-record pass gate checks, and points at local context and overrides. Lives in the adjacent workspace, never in the shared repo.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["institution_name", "institution_type", "target_schema", "controlled_vocabularies", "required_fields", "review_threshold", "model"],
+  "properties": {
+    "institution_name": { "type": "string" },
+    "institution_type": { "type": "string", "description": "e.g. 'university special collections library', 'museum', 'consortium'." },
+    "target_schema": { "type": "string", "description": "e.g. 'Dublin Core', 'Dublin Core + VRA Core', 'PBCore'." },
+    "controlled_vocabularies": {
+      "type": "array",
+      "description": "Vocabularies in priority order. Community and local vocabularies belong here, not only the national authorities.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "applies_to"],
+        "properties": {
+          "name": { "type": "string", "description": "e.g. LCSH, FAST, Getty AAT, Getty TGN, LCNAF, VIAF, LCGFT, Homosaurus, or a local scheme id." },
+          "applies_to": { "type": "array", "items": { "type": "string" }, "description": "Field names this vocabulary governs, e.g. ['subjects'], ['medium_technique']." },
+          "endpoint": { "type": ["string", "null"], "description": "Linked-data or API endpoint for the deterministic authority stage." },
+          "scope_note": { "type": ["string", "null"], "description": "When to prefer this vocabulary, including community-specific guidance." }
+        }
+      }
+    },
+    "description_style": {
+      "type": "object",
+      "description": "House style, tuned to local practice. Matches the {{DESCRIPTION_STYLE}} placeholder.",
+      "additionalProperties": false,
+      "properties": {
+        "guidance": { "type": "string", "description": "e.g. 'factual, concise, present tense; one to two sentences; describe what is visibly present; no interpretation of intent'." },
+        "examples_path": { "type": ["string", "null"], "description": "Path in the adjacent workspace to exemplar finished records for few-shot calibration." },
+        "max_length_words": { "type": ["integer", "null"] }
+      }
+    },
+    "required_fields": {
+      "type": "array",
+      "description": "The fields that must be accepted with no edit for a record to pass the per-record gate. Keep this honest and minimal; every required field raises the bar multiplicatively (see docs/the-improvement-loop.md).",
+      "items": { "type": "string" }
+    },
+    "review_threshold": {
+      "type": "object",
+      "description": "The institution's review-policy gate and the loop's optimization target. Not a Notch8 contractual guarantee.",
+      "additionalProperties": false,
+      "required": ["per_record_pass_rate"],
+      "properties": {
+        "per_record_pass_rate": { "type": "number", "minimum": 0, "maximum": 1, "description": "e.g. 0.90 for Oregon State's roughly-90% bar." },
+        "rationale": { "type": ["string", "null"], "description": "e.g. 'below this, policy is full-dataset human review'." }
+      }
+    },
+    "model": {
+      "type": "object",
+      "description": "Model selection per role. Local models keep sensitive collections in-house.",
+      "additionalProperties": false,
+      "required": ["generation"],
+      "properties": {
+        "generation": { "type": "string", "description": "Default generation model id, e.g. 'claude-sonnet-4-6' or a local endpoint id." },
+        "orchestration": { "type": ["string", "null"], "description": "Frontier model for the loop, e.g. 'claude-opus-4-8'." },
+        "local_only_collections": { "type": "array", "items": { "type": "string" }, "description": "Collections that must use a local model with nothing sent to an external API." }
+      }
+    },
+    "collection_hierarchy": {
+      "type": ["object", "null"],
+      "description": "Optional declaration of the collection tree so generation receives parent context. See docs/collection-context.md.",
+      "additionalProperties": true
+    },
+    "overrides_path": { "type": ["string", "null"], "description": "Path in the adjacent workspace to local prompt/skill/agent overrides." }
+  }
+}

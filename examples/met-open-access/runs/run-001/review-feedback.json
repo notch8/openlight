@@ -1,0 +1,25 @@
+{
+  "sample_id": "met-oa-sample-001",
+  "run_id": "run-001",
+  "held_out": false,
+  "reviewer": "example-cataloguer",
+  "reviewed_at": "2026-06-23",
+  "reviewed_records": [
+    {
+      "item_id": "359362",
+      "fields": [
+        { "field": "title", "value_id": "title", "status": "accepted", "stated_confidence": "medium", "is_required": true },
+        { "field": "description", "value_id": "description", "status": "accepted", "stated_confidence": "high", "is_required": true },
+        { "field": "type", "value_id": "type", "status": "accepted", "stated_confidence": "high", "is_required": true },
+        { "field": "creator", "value_id": "creator", "status": "accepted", "stated_confidence": "high", "is_required": false, "note": "Signature-based attribution confirmed against the catalogue raisonne." },
+        { "field": "date", "value_id": "date", "status": "edited", "stated_confidence": "medium", "is_required": false, "original": "ca. 1890-1895", "final": "1890-1893", "note": "Narrowed to the documented landscape-monotype campaign." },
+        { "field": "medium_technique", "value_id": "medium_technique", "status": "edited", "stated_confidence": "medium", "is_required": false, "original": "pastel over color monotype", "final": "color monotype with pastel", "note": "Order corrected per object examination." },
+        { "field": "subjects", "value_id": "subjects.01", "status": "accepted", "stated_confidence": "high", "is_required": false },
+        { "field": "subjects", "value_id": "subjects.02", "status": "accepted", "stated_confidence": "medium", "is_required": false },
+        { "field": "genre_form", "value_id": "genre_form.01", "status": "accepted", "stated_confidence": "medium", "is_required": false },
+        { "field": "genre_form", "value_id": "genre_form.02", "status": "accepted", "stated_confidence": "high", "is_required": false }
+      ],
+      "record_passed": true
+    }
+  ]
+}
