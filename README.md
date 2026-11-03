@@ -42,7 +42,7 @@ PCC-MARC-588-style AI-disclosure note.
 ## The improvement loop
 
 On a small sample, raise the per-record pass rate above the institution's review-policy threshold
-(for example Oregon State's roughly 90% needs-no-modification bar) before scaling. A frontier model
+(for example one leading institution has a roughly 90% needs-no-modification bar) before scaling. A frontier model
 orchestrates and refines prompts, cost-effective models do the volume, humans review, and each
 refinement is classified as a generalized improvement to contribute upstream or a domain
 customization that stays local. Refine on one sample, confirm on a fresh held-out sample, then scale.
