@@ -167,7 +167,7 @@ attribution stays correct even when a prompt change reorders an array between ro
 ## Review threshold
 
 `review_threshold.per_record_pass_rate` is the single number the institution sets: the share of
-generated records that need no human modification. Oregon State, for example, uses roughly 90 percent
+generated records that need no human modification. Some institutions, for example, use roughly 90 percent
 (`0.90`). The optional `rationale` records the policy behind it, for example that below the line the
 institution reviews the entire dataset by hand.
 

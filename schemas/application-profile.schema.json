@@ -46,7 +46,7 @@
       "additionalProperties": false,
       "required": ["per_record_pass_rate"],
       "properties": {
-        "per_record_pass_rate": { "type": "number", "minimum": 0, "maximum": 1, "description": "e.g. 0.90 for Oregon State's roughly-90% bar." },
+        "per_record_pass_rate": { "type": "number", "minimum": 0, "maximum": 1, "description": "e.g. 0.90 for a roughly-90% bar." },
         "rationale": { "type": ["string", "null"], "description": "e.g. 'below this, policy is full-dataset human review'." }
       }
     },

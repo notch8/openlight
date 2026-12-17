@@ -124,7 +124,7 @@ Non-required fields are reviewed and their verdicts recorded, and they do not af
 Set the matching `record_review.status` and `record_review.passed` on the record, and `human_reviewed`
 to true in `provenance`. On approval, the disclosure note is completed with the reviewer and date.
 
-The threshold the institution measures these passes against (for example Oregon State's roughly 90%)
+The threshold the institution measures these passes against (for example roughly 90%)
 is the institution's own review-policy gate and the improvement loop's optimization target. It is not
 a Notch8 contractual accuracy guarantee.
 

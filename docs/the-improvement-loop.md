@@ -8,7 +8,7 @@ what turns an impressive demo into a system an institution can trust at scale.
 ## The threshold, and why it is a per-record gate
 
 An institution sets one number: the share of generated records that need no human modification.
-Oregon State, for example, uses roughly 90%. Below the line, the institution's own policy is to
+Some institutions, for example, use roughly 90%. Below the line, the institution's own policy is to
 review the entire dataset by hand, and the AI has saved nothing. Above it, the institution can move
 to sampled review, and the saving is real.
 

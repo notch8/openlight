@@ -122,7 +122,7 @@ required_fields:
 review_threshold:
   # Share of generated records that need no human modification, 0 to 1. The loop
   # raises the sample's measured rate above this before the large run scales.
-  # Roughly 0.90 follows the Oregon State example.
+  # 0.90 is an example; set your institution's own number.
   per_record_pass_rate: 0.90
   # Why the line sits where it does. Optional; null to omit.
   rationale: "Below this bar, institutional policy is full-dataset human review, so the automation saves nothing. At or above it, policy permits sampled review of the large run."

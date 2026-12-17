@@ -196,6 +196,6 @@ Output of this phase: export-ready records with provenance sidecars in the works
 - Every round writes a run manifest. The manifest plus the version-stamped prompts make each round
   reproducible, which is what lets a cluster of edited fields point straight at the prompt to fix.
 
-The threshold (for example Oregon State's roughly 90 percent) is the institution's own review-policy
+The threshold (for example roughly 90 percent) is the institution's own review-policy
 gate and the loop's optimization target. It is not a Notch8 contractual guarantee; the method and the
 transparency are what the toolkit promises.

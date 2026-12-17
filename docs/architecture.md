@@ -22,7 +22,7 @@ they are described. Description is skilled work, and most institutions hold more
 than their cataloguers have hours for. An LLM can draft it, but library and archival
 metadata carries a trust and auditability bar a raw model dump does not clear, and a generic prompt
 rarely fits a given collection's profile, vocabulary, and house style. Many institutions also enforce
-a hard quality gate: below a needs-no-modification threshold (Oregon State's is roughly 90%), policy
+a hard quality gate: below a needs-no-modification threshold (roughly 90% at some institutions), policy
 triggers full human review and the AI saves nothing. The toolkit drafts the metadata, keeps a
 cataloguer in control, carries provenance throughout, and uses a measured loop to clear that gate.
 

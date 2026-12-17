@@ -93,7 +93,7 @@ cheaper large run. The reasoning is in the economics section of
 
 Frontier orchestration and several rounds of human review are expensive per work, so they run only on the
 seed and held-out samples. The institution iterates there until the held-out per-record pass rate clears
-its review-policy threshold (for example Oregon State's roughly 90% needs-no-modification bar). Once it
+its review-policy threshold (for example a roughly 90% needs-no-modification bar). Once it
 clears, the large run uses the cost-effective generation model and, because the threshold held on data the
 prompts were not tuned against, the institution's policy permits sampled review of that run rather than
 full review.

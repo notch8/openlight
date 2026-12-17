@@ -96,7 +96,7 @@ guards against overfitting to one review.
 ### the threshold
 
 The single number an institution sets for the per-record pass rate that triggers its review policy
-(Oregon State's is roughly 90%). Below it, policy is full-dataset human review; at or above it,
+(roughly 90% at some institutions). Below it, policy is full-dataset human review; at or above it,
 sampled review becomes permissible. It is the institution's review-policy gate and the loop's
 optimization target; Notch8 commits to the method and the transparency rather than to a numeric
 accuracy guarantee.

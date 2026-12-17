@@ -91,7 +91,7 @@ it. See [docs/models-and-cost.md](docs/models-and-cost.md).
 ## The improvement loop
 
 On a small sample, raise per-record pass rate above the institution's review-policy threshold (for
-example Oregon State's roughly 90% needs-no-modification bar) before scaling. A frontier model
+example a roughly 90% needs-no-modification bar) before scaling. A frontier model
 orchestrates and refines prompts; cost-effective models do the volume generation; humans review;
 pass rate and clustered failures flow back; the frontier model refines and classifies each change as
 a generalized improvement (contribute upstream) or a domain customization (stays in `overrides/`).
