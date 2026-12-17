@@ -1,18 +1,44 @@
-# Openlight
+# OpenLight
 
-> An open, Apache-2.0, Notch8-stewarded toolkit for AI-assisted
-> descriptive metadata generation of digitized cultural-heritage works, with a human-in-the-loop
-> improvement loop that drives quality above an institution's review threshold before scaling.
+**An open toolkit that helps librarians and archivists draft, review, and own AI-assisted
+descriptive metadata.**
 
-Institutions hold large backlogs of digitized works (images, documents, audio, video, maps) that
-need descriptive metadata before they can be discovered and used. Originating that description by
-hand is the bottleneck. This toolkit drafts it with an LLM, keeps a cataloguer in control of every
-record, carries full provenance on every value, and measures itself against the institution's own
-quality bar. The institution clones it, tunes it, owns it, and runs it on its own infrastructure.
+Institutions hold large collections of digitized works (images, documents, audio, video, maps) that
+the public cannot find until they are described. Description is skilled professional work, and
+most institutions have more digitized material than staff hours. OpenLight has an AI model prepare
+a first draft of each record, keeps a cataloguer in control of every value, carries full
+provenance, and measures itself against the institution's own quality bar. The institution clones
+it, tunes it, owns it, and runs it on its own infrastructure.
 
-It is the open implementation of the pipeline specified in Notch8's Automated Metadata Service
-initiative, and it competes with subscription products by being owned, transparent, repository-
-agnostic, and capability-transferring rather than rented.
+The purpose is access and stewardship. OpenLight supports the people who describe collections and
+is built around their judgment.
+
+| | |
+|---|---|
+| **New here?** | [OpenLight, in pictures](https://notch8.github.io/openlight/) is a twelve-minute visual overview. |
+| **Ready to try it?** | [Get started](docs/getting-started.md) is a step-by-step lesson that assumes no programming. |
+| **Already using it?** | [Best practices](docs/best-practices.md) collects what early testers have learned. |
+| **Have results?** | [Share what you learn](docs/sharing.md): prompts, models, settings, and outcomes. |
+
+## What the project stands for
+
+- Librarians are in charge. The model drafts, and a person accepts, edits, or rejects every
+  value. Nothing is exported until a cataloguer signs off, and every record discloses that AI
+  assisted.
+- It builds AI literacy. Every instruction the model follows is a plain-text file you can read
+  and change. Using OpenLight teaches how prompts, models, and settings shape results, and that
+  knowledge stays with your team.
+- It is neutral about models and harnesses. The model is a setting, including open-weight models
+  on your own hardware. The harness (the program you talk to) is separate from the model and can be
+  exchanged. Claude Code is the harness tested so far; [AGENTS.md](AGENTS.md) is the entry point for
+  others, and reports from other setups are wanted.
+- It is maintained with the people who use it. Notch8 stewards the project, and
+  maintainership is open to librarians and other practitioners. Their involvement is what keeps the
+  toolkit neutral and useful. See [GOVERNANCE.md](GOVERNANCE.md).
+- Sharing is encouraged. Prompts, model choices, settings, and results are meant to be compared
+  across institutions. The [community/](community/) folder and the
+  [Share a run](https://github.com/notch8/openlight/issues/new?template=share-a-run.yml) form are
+  where that happens.
 
 ## How it is shaped
 
@@ -33,7 +59,7 @@ PCC-MARC-588-style AI-disclosure note.
 ## Two parts
 
 * **This repository** is the shared, contributable commons: generalizable prompts, skills, agents,
-  schemas, and docs that Notch8 maintains and the community improves.
+  schemas, and docs, stewarded by Notch8 and maintained with the community that uses them.
 * **An adjacent workspace** (never committed here) holds one institution's works, application profile,
   local context, local overrides, runs, and output. Local overrides take precedence over the shared
   assets, the same layering Hyku uses with the Knapsack. See
@@ -42,7 +68,7 @@ PCC-MARC-588-style AI-disclosure note.
 ## The improvement loop
 
 On a small sample, raise the per-record pass rate above the institution's review-policy threshold
-(for example one leading institution has a roughly 90% needs-no-modification bar) before scaling. A frontier model
+(for example, some institutions work to a roughly 90% needs-no-modification bar) before scaling. A frontier model
 orchestrates and refines prompts, cost-effective models do the volume, humans review, and each
 refinement is classified as a generalized improvement to contribute upstream or a domain
 customization that stays local. Refine on one sample, confirm on a fresh held-out sample, then scale.
@@ -66,6 +92,14 @@ The worked example in [examples/met-open-access/](examples/met-open-access/) wal
 ten public-domain Met Open Access objects.
 
 ## Documentation
+
+Start here:
+
+* [docs/getting-started.md](docs/getting-started.md): the onboarding lesson.
+* [docs/best-practices.md](docs/best-practices.md): working habits from early use.
+* [docs/sharing.md](docs/sharing.md): how to share a run, and what to leave out.
+
+Design and reference:
 
 * [docs/architecture.md](docs/architecture.md): the full design.
 * [docs/the-improvement-loop.md](docs/the-improvement-loop.md): the loop and the threshold.

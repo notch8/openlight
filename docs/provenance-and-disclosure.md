@@ -1,5 +1,7 @@
 # Provenance and disclosure
 
+<!-- {% raw %} -->
+
 Library and archival metadata carries a trust bar a raw model dump does not clear. Two record
 features answer that bar directly: a provenance envelope that records how the record was made, and a
 PCC-MARC-588-style disclosure note that states, in the catalog itself, that AI assisted the
@@ -152,3 +154,5 @@ it.
   `run_id` links to.
 - [../prompts/system/metadata-generation.v1.md](../prompts/system/metadata-generation.v1.md): the
   prompt that stamps provenance and emits the disclosure note.
+
+<!-- {% endraw %} -->

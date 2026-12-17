@@ -1,10 +1,11 @@
-# CLAUDE.md: Openlight
+# CLAUDE.md: OpenLight
 
-Guidance for Claude Code operating this toolkit. It governs both the shared repository (this repo)
+Guidance for the AI assistant operating this toolkit, in whichever harness it runs. Claude Code
+loads this file on its own; other harnesses are directed here from [AGENTS.md](AGENTS.md). It governs both the shared repository (this repo)
 and the adjacent institution workspace where the works and local context live. Read it before
 running any stage.
 
-> **Openlight**: the open, Apache-2.0, Notch8-stewarded toolkit
+> **OpenLight**: the open, Apache-2.0, Notch8-stewarded toolkit
 > for AI-assisted descriptive metadata generation of digitized cultural-heritage works, with a
 > human-in-the-loop improvement loop. It is the implementation of the architecture in
 > [docs/architecture.md](docs/architecture.md).

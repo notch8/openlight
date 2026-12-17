@@ -4,6 +4,38 @@ How this repository is maintained, how changes are reviewed and released, and ho
 agents are versioned. The shorter statement of intent: Notch8 stewards an open commons, and the commons
 creates no dependency on Notch8.
 
+## What the project is for
+
+OpenLight exists to help librarians and archivists make more of their collections discoverable, and
+to help them understand and direct the AI tools involved. Four commitments follow from that, and
+maintainers hold contributions to them:
+
+- **The cataloguer decides.** The toolkit drafts and a person reviews. No change may weaken the
+  review step or the disclosure that AI assisted.
+- **The project builds AI literacy.** Instructions stay readable, in plain language, in files a
+  practitioner can open and change.
+- **The toolkit is neutral about models and harnesses.** See the next section.
+- **Sharing is encouraged.** Prompts, model choices, settings, and results are meant to be
+  compared, and the [community/](community/) folder exists for that.
+
+## Model and harness neutrality
+
+The shared toolkit must not depend on one vendor's model or on one harness. In practice:
+
+- Model identifiers in documentation and examples are examples. An institution can fill any role
+  with a different hosted model or a local open-weight model.
+- The operating instructions are plain Markdown that any harness able to read a folder can follow.
+  [AGENTS.md](AGENTS.md) and [CLAUDE.md](CLAUDE.md) both lead to them.
+- A harness-specific convenience, such as the workflow script in [harness/](harness/), is
+  acceptable when the same step can be carried out from the written instructions alone.
+- Documentation says plainly which setups have been tested. At the time of writing that is Claude
+  Code with Claude models. Reports from other models and harnesses are solicited through
+  [community/](community/), and gaps they reveal are treated as defects.
+
+Neutrality is kept by the people who use the toolkit. Librarians, archivists, and other
+practitioners working across different institutions and tools are best placed to notice when the
+project drifts toward one vendor, which is one reason maintainership is open to them.
+
 ## Maintainer and steward
 
 Notch8 (Redstone Software, Inc.) maintains this repository. Notch8 built the Automated Metadata Service
@@ -31,8 +63,11 @@ institution draws on by choice, and contributing back is voluntary.
 
 ### Becoming a maintainer
 
-Maintainership is open to people outside Notch8, and a path to community maintainership is what makes
-"open commons" more than a label. The path is the ordinary open-source one: sustained, high-quality
+Maintainership is open to people outside Notch8, and the intent is for librarians, archivists, and
+other users of the toolkit to hold maintainer seats alongside Notch8. A path to community
+maintainership is what makes "open commons" more than a label. Contributions that count toward it
+include shared runs, documentation, and review of other people's contributions, as well as changes
+to prompts and skills. The path is the ordinary open-source one: sustained, high-quality
 contributions; sound judgment on the generalizable-versus-domain test demonstrated across several
 reviews; and familiarity with the schemas and the eight hard rules. An existing maintainer nominates a
 candidate, and current maintainers confirm. A `MAINTAINERS` file lists the current set. Notch8 commits
@@ -58,7 +93,9 @@ dependency in waiting.
    ([prompts/system/metadata-generation.v1.md](prompts/system/metadata-generation.v1.md)) need two
    maintainer approvals, because they ripple across every institution's instance. Other changes need
    one.
-5. The `value_id` invariant is non-negotiable in review: no contribution may key a review verdict or a
+5. A maintainer checks model and harness neutrality as described above. A change that ties the
+   shared toolkit to one vendor's model or one harness is revised or kept local.
+6. The `value_id` invariant is non-negotiable in review: no contribution may key a review verdict or a
    field reference to an array position. Verdicts reference `value_id` (see
    [docs/the-improvement-loop.md](docs/the-improvement-loop.md)).
 

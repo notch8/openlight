@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-repo="{{ site.repo_url }}" data-branch="{{ site.repo_branch }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title and page.url != "/" %}{{ page.title | strip_html }} · {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ page.description | default: site.description | strip_newlines | escape }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap bar">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+      OpenLight
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="{{ '/' | relative_url }}"{% if page.url == "/" %} aria-current="page"{% endif %}>Overview</a>
+      <a href="{{ '/getting-started.html' | relative_url }}"{% if page.url == "/getting-started.html" %} aria-current="page"{% endif %}>Get started</a>
+      <a href="{{ '/best-practices.html' | relative_url }}"{% if page.url == "/best-practices.html" %} aria-current="page"{% endif %}>Best practices</a>
+      <a href="{{ '/sharing.html' | relative_url }}"{% if page.url == "/sharing.html" %} aria-current="page"{% endif %}>Share</a>
+      <a href="{{ '/reference.html' | relative_url }}"{% if page.url == "/reference.html" %} aria-current="page"{% endif %}>Reference</a>
+      <a href="{{ site.repo_url }}">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap {% if page.wide %}wide{% else %}doc{% endif %}">
+{{ content }}
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div><b>OpenLight</b> is open source under Apache 2.0. Stewarded by Notch8 and maintained with the librarians and archivists who use it.</div>
+    <div><a href="{{ site.repo_url }}">Source on GitHub</a> · <a href="{{ '/sharing.html' | relative_url }}">Share a run</a>{% if page.path %} · <a href="{{ site.repo_url }}/edit/{{ site.repo_branch }}/docs/{{ page.path }}">Suggest an edit to this page</a>{% endif %}</div>
+  </div>
+</footer>
+
+<script src="{{ '/assets/js/site.js' | relative_url }}"></script>
+</body>
+</html>

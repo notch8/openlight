@@ -1,5 +1,5 @@
 <!--
-  Openlight pull request.
+  OpenLight pull request.
   This template enforces the three checks every change to the shared commons must pass:
   the generalizable-versus-domain justification, the provenance and no-fabrication review,
   and schema conformance. Fill every section. Delete a section only if it genuinely does
@@ -70,6 +70,12 @@ check each item that applies to what you changed:
 If this PR is documentation only and touches none of the above, say so:
 
 <!-- e.g. "Docs-only; no generation behavior changes." -->
+
+## Model and harness neutrality
+
+- [ ] This change does not make the shared toolkit depend on one vendor's model or one harness.
+      Where I named a product, it is labelled as an example or as the setup that was tested, and
+      the same step can be carried out from the written instructions alone.
 
 ## Schema conformance (required)
 

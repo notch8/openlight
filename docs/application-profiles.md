@@ -1,5 +1,7 @@
 # Application profiles
 
+<!-- {% raw %} -->
+
 The application profile is how an institution declares what it wants generated and how. It is one
 file, `application-profile.json`, conforming to
 [../schemas/application-profile.schema.json](../schemas/application-profile.schema.json). It names the
@@ -285,3 +287,5 @@ five honestly required fields, a 90 percent per-record gate, a cost-effective ge
 frontier orchestrator, one collection pinned to local-only generation, and the local overrides
 directory. Reading it, you can see exactly which blanks the prompt will receive and which fields the
 loop and review stages will run on.
+
+<!-- {% endraw %} -->
