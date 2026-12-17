@@ -40,3 +40,5 @@ them in any order as questions come up.
 - [Shared runs](../community/shared-runs/): the runs institutions have contributed.
 - [Contributing](../CONTRIBUTING.md) and [Governance](../GOVERNANCE.md): how changes are
   proposed and who maintains the project.
+- [Get help](get-help.md): where to ask questions, and optional onboarding and training from
+  Notch8.

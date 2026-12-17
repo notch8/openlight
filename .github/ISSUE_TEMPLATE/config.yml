@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Onboarding and training from Notch8
+    url: https://notch8.github.io/openlight/get-help.html
+    about: Optional help for library and archives teams getting started with AI and large language models.

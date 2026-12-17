@@ -264,6 +264,9 @@ You now have a workspace, a profile, a reviewed sample, and a saved prompt. From
   model, settings, and results so other institutions can compare, and where to read theirs.
 - To look things up, the [glossary](glossary.md) defines the terms, and the
   [reference index](reference.md) lists the design documents.
+- If your team would like someone to work through this with them, [Get help](get-help.md) lists
+  where to ask questions and how to reach Notch8 about onboarding and training. That help is
+  optional.
 
 This lesson has no screenshots yet. If you take some while following it, please contribute them.
 The page footer has a link for suggesting an edit.
