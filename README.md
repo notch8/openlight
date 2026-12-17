@@ -19,6 +19,7 @@ is built around their judgment.
 | **Ready to try it?** | [Get started](docs/getting-started.md) is a step-by-step lesson that assumes no programming. |
 | **Already using it?** | [Best practices](docs/best-practices.md) collects what early testers have learned. |
 | **Have results?** | [Share what you learn](docs/sharing.md): prompts, models, settings, and outcomes. |
+| **Want a hand?** | [Get help](docs/get-help.md) from the community, or ask Notch8 about onboarding and training. |
 
 ## What the project stands for
 
@@ -98,6 +99,7 @@ Start here:
 * [docs/getting-started.md](docs/getting-started.md): the onboarding lesson.
 * [docs/best-practices.md](docs/best-practices.md): working habits from early use.
 * [docs/sharing.md](docs/sharing.md): how to share a run, and what to leave out.
+* [docs/get-help.md](docs/get-help.md): where to ask questions, and optional onboarding and training from Notch8.
 
 Design and reference:
 
