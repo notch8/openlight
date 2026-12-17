@@ -1,14 +1,15 @@
 # Architecture
 
-The design of Openlight. It reconciles the open, contributable toolkit with the
+<!-- {% raw %} -->
+
+The design of OpenLight. It reconciles the open, contributable toolkit with the
 client-owned pipeline specified in Notch8's Automated Metadata Service initiative, and it is the
 implementation that initiative named as its next build.
 
 ## Where this sits
 
 The Automated Metadata Service initiative established the offering: a co-developed, standards-aligned,
-client-owned AI metadata pipeline that competes with subscription products by being owned and
-transparent rather than rented. It specified a seven-stage architecture, a benchmark-tested system
+client-owned AI metadata pipeline that an institution owns outright and can inspect end to end. It specified a seven-stage architecture, a benchmark-tested system
 prompt, and a live proof on ten Met Open Access objects, and it named the next move as standing up
 the actual repository. This is that repository. It does not reinvent those assets; it packages them
 as a runnable, contributable toolkit and adds the improvement loop, the contribution model, and the
@@ -16,11 +17,12 @@ adjacent-workspace structure.
 
 ## The problem
 
-Digitized works arrive with little or no descriptive metadata, and originating that description by
-hand is the expensive bottleneck after digitization. An LLM can draft it, but library and archival
+Digitized works arrive with little or no descriptive metadata, and they cannot be discovered until
+they are described. Description is skilled work, and most institutions hold more digitized material
+than their cataloguers have hours for. An LLM can draft it, but library and archival
 metadata carries a trust and auditability bar a raw model dump does not clear, and a generic prompt
 rarely fits a given collection's profile, vocabulary, and house style. Many institutions also enforce
-a hard quality gate: below a needs-no-modification threshold (Oregon State's is roughly 90%), policy
+a hard quality gate: below a needs-no-modification threshold (roughly 90% at some institutions), policy
 triggers full human review and the AI saves nothing. The toolkit drafts the metadata, keeps a
 cataloguer in control, carries provenance throughout, and uses a measured loop to clear that gate.
 
@@ -146,3 +148,5 @@ the final write to the institution's platform: Bulkrax CSV or API for Hyku and S
 Format or CSV for DSpace, MODS or RDF for Islandora and Fedora, EAD or API for ArchivesSpace, and
 Dublin Core XML, MODS, or IIIF for the general case. Notch8's Hyku and Samvera depth is an advantage
 at the export stage, not a requirement.
+
+<!-- {% endraw %} -->

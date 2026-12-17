@@ -1,0 +1,87 @@
+name: Share a run
+description: Post the prompt, model, settings, and results from an OpenLight run so other institutions can compare
+title: "[shared run] "
+labels: ["shared-run"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for sharing. A partial report is welcome, and runs that went badly are as useful as runs that went well. Write "not recorded" where you do not have a detail.
+
+        This form is public. Please leave out digital objects, records for restricted or unpublished material, donor and personal information, and any credentials or internal file paths. You do not need to name your institution or the collection.
+  - type: textarea
+    id: material
+    attributes:
+      label: Material
+      description: What kind of works, roughly how many, and what description existed before the run.
+      placeholder: "About 200 digitized photographs from a local history collection. Existing records had a generic title and no subject terms."
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model and version
+      description: The model that drafted the records. If different models filled different roles, list each.
+      placeholder: "Name and version of the model"
+    validations:
+      required: true
+  - type: input
+    id: effort
+    attributes:
+      label: Effort or reasoning setting
+      placeholder: "medium, high, not recorded"
+  - type: input
+    id: harness
+    attributes:
+      label: Harness and version
+      description: The program you ran OpenLight in.
+      placeholder: "Name and version of the coding assistant or other harness"
+    validations:
+      required: true
+  - type: dropdown
+    id: local
+    attributes:
+      label: Did the run stay on your own hardware?
+      options:
+        - "No, it used a hosted model"
+        - "Yes, a local model and nothing sent out"
+        - "Mixed"
+        - "Not sure"
+  - type: textarea
+    id: profile
+    attributes:
+      label: Profile
+      description: Target schema, required fields, and which vocabulary goes with which field. A link to a public application profile is enough.
+  - type: textarea
+    id: prompts
+    attributes:
+      label: Prompts
+      description: The opening prompt and any follow-up prompts that changed the results, as written. Remove credentials and internal paths.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: Results
+      description: Sample size, how many records needed no edit (and against what threshold), which fields were edited most, and whether the confidence marks pointed at the values that needed attention.
+    validations:
+      required: true
+  - type: textarea
+    id: effort-review
+    attributes:
+      label: Review effort
+      description: About how long review took, how many people reviewed, and how many rounds of refinement you ran.
+  - type: textarea
+    id: learned
+    attributes:
+      label: What worked, what did not, and what you would tell the next person
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you post
+      options:
+        - label: I have removed restricted material, personal and donor information, credentials, and internal file paths.
+          required: true
+        - label: The maintainers may copy this report into the repository's community/shared-runs folder.
+          required: false

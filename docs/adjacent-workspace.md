@@ -1,5 +1,7 @@
 # The adjacent institution workspace
 
+<!-- {% raw %} -->
+
 The toolkit runs against two cooperating directories: this shared repository, and an adjacent
 workspace that holds one institution's works, profile, context, overrides, runs, and output. This is
 the same layering Hyku uses with a local Knapsack over a shared core, and it is how an institution
@@ -125,7 +127,7 @@ forked into local copies that drift.
 ```markdown
 # CLAUDE.md: [Institution] metadata workspace
 
-This is the institution-private workspace for the Openlight toolkit, which is checked out as
+This is the institution-private workspace for the OpenLight toolkit, which is checked out as
 a sibling at `../openlight/`. Nothing in this workspace is committed to the shared toolkit
 repo.
 
@@ -162,3 +164,5 @@ Composition order, later layers winning: shared toolkit assets, then `applicatio
 sensitive-collection handling. Generalizable improvements do not belong here; they are contributed
 upstream per ../openlight/CONTRIBUTING.md.]
 ```
+
+<!-- {% endraw %} -->

@@ -1,5 +1,7 @@
 # Application profiles
 
+<!-- {% raw %} -->
+
 The application profile is how an institution declares what it wants generated and how. It is one
 file, `application-profile.json`, conforming to
 [../schemas/application-profile.schema.json](../schemas/application-profile.schema.json). It names the
@@ -165,7 +167,7 @@ attribution stays correct even when a prompt change reorders an array between ro
 ## Review threshold
 
 `review_threshold.per_record_pass_rate` is the single number the institution sets: the share of
-generated records that need no human modification. Oregon State, for example, uses roughly 90 percent
+generated records that need no human modification. Some institutions, for example, use roughly 90 percent
 (`0.90`). The optional `rationale` records the policy behind it, for example that below the line the
 institution reviews the entire dataset by hand.
 
@@ -285,3 +287,5 @@ five honestly required fields, a 90 percent per-record gate, a cost-effective ge
 frontier orchestrator, one collection pinned to local-only generation, and the local overrides
 directory. Reading it, you can see exactly which blanks the prompt will receive and which fields the
 loop and review stages will run on.
+
+<!-- {% endraw %} -->

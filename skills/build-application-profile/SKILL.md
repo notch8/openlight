@@ -163,7 +163,7 @@ definitions are worked out in [../../docs/the-improvement-loop.md](../../docs/th
 ### review_threshold
 
 `per_record_pass_rate` is the single number the institution sets: the share of generated records that
-need no human modification. Oregon State's roughly 90 percent (`0.90`) is one example rather than a default to
+need no human modification. Roughly 90 percent (`0.90`) is one example rather than a default to
 hardcode; elicit the institution's own number and record the policy behind it in `rationale`. This is
 the institution's own review-policy gate and the loop's optimization target. It is not a contractual
 accuracy guarantee from Notch8; the pilot promises the method and the transparency.

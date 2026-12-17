@@ -1,5 +1,7 @@
 # Glossary
 
+<!-- {% raw %} -->
+
 Concise definitions of the terms used across this toolkit. Each entry conforms to the canonical
 sources: [architecture.md](architecture.md), [the-improvement-loop.md](the-improvement-loop.md), the
 [schemas](../schemas/), and the [system prompt](../prompts/system/metadata-generation.v1.md).
@@ -94,7 +96,7 @@ guards against overfitting to one review.
 ### the threshold
 
 The single number an institution sets for the per-record pass rate that triggers its review policy
-(Oregon State's is roughly 90%). Below it, policy is full-dataset human review; at or above it,
+(roughly 90% at some institutions). Below it, policy is full-dataset human review; at or above it,
 sampled review becomes permissible. It is the institution's review-policy gate and the loop's
 optimization target; Notch8 commits to the method and the transparency rather than to a numeric
 accuracy guarantee.
@@ -147,3 +149,52 @@ A domain-specific customization of a prompt, skill, or agent that lives in the a
 `overrides/` directory. When an asset exists in both `overrides/` and the shared repo, the local one
 wins, which lets an institution tailor behavior while still tracking the shared toolkit. Overrides
 encode one collection's scope, house style, or local vocabulary and stay local.
+
+## Working with an AI assistant
+
+These terms come up in the [onboarding lesson](getting-started.md) and in
+[best practices](best-practices.md).
+
+### model
+
+The AI system that reads a work and writes a draft. Models are made by different companies, and
+some are open-weight and can run on an institution's own hardware. In OpenLight the model is a
+setting, recorded in each record's provenance.
+
+### harness
+
+The program a person types to. It reads the folders on the computer, follows OpenLight's written
+instructions, sends work to a model, and shows the results. A harness is separate from the model
+it uses. Claude Code is one example.
+
+### session
+
+One conversation with a harness. A session remembers what was said within it and nothing from
+other sessions, which is why lasting decisions are written to files in the workspace.
+
+### context window
+
+The amount of conversation and file content a model can hold in view at once. When a session
+outgrows it, the harness summarizes the earlier conversation and some detail is lost.
+
+### effort setting
+
+A control offered by many models for how much reasoning to apply before answering. Higher settings
+take longer and use more of a plan's allowance.
+
+### plan mode
+
+A harness mode in which the assistant can read and ask questions and proposes what it will do,
+and changes no files until the person agrees.
+
+### prompt log
+
+A dated file in the institution's workspace that records the prompts used in a session, with the
+model, effort setting, and harness version. It makes a run repeatable and shareable.
+
+### shared run
+
+A short public report of what an institution tried: the material, prompt, model, settings, and
+results. Shared runs are kept in the repository's [community folder](../community/).
+
+<!-- {% endraw %} -->

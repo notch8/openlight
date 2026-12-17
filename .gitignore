@@ -19,3 +19,7 @@ __pycache__/
 *.swp
 .idea/
 .vscode/
+
+# Local preview of the documentation site
+docs/_site/
+docs/.jekyll-cache/

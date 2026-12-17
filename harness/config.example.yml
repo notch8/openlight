@@ -48,7 +48,7 @@ models:
 # NOT a Notch8 contractual guarantee. Canonical home is the application profile's
 # review_threshold.per_record_pass_rate; restated here for a self-describing run.
 review_threshold:
-  per_record_pass_rate: 0.90   # e.g. Oregon State's roughly-90% needs-no-modification bar
+  per_record_pass_rate: 0.90   # e.g. a roughly-90% needs-no-modification bar
   rationale: "Below this, institutional policy is full-dataset human review."
 
 # --- Sample sizes -------------------------------------------------------------

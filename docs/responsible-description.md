@@ -1,5 +1,7 @@
 # Responsible and reparative description
 
+<!-- {% raw %} -->
+
 A documented concern about AI in cataloging is that a general-purpose model amplifies cultural bias.
 The model lacks the collection-specific cultural knowledge a description requires, reflects the
 biases of its training data, and tends to misread community-specific terminology or to impose
@@ -142,3 +144,5 @@ That is the honest shape of the answer to the bias concern. The toolkit cannot g
 the cultural knowledge it lacks. It can structure the work so the model defers that knowledge to the
 institution's vocabularies and the cataloguer's judgment, and so the system improves as those
 decisions accumulate where they belong.
+
+<!-- {% endraw %} -->

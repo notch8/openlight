@@ -6,6 +6,23 @@ everyone. Contributing is voluntary. It makes the commons better, and it never c
 an institution owns its tuned instance whether or not it ever opens a pull request. See
 [GOVERNANCE.md](GOVERNANCE.md) for the maintainer model and the release process.
 
+## Ways to contribute
+
+You do not need to write code or open a pull request to contribute. All of these help:
+
+- **Share a run.** Post the prompt, model, settings, and results from a run so other institutions
+  can compare. See [community/](community/README.md). Reports from models and harnesses the project
+  has not been tested with are especially useful.
+- **Improve the documentation.** Correct a step in the
+  [onboarding lesson](docs/getting-started.md), add a screenshot, or add a practice to
+  [docs/best-practices.md](docs/best-practices.md).
+- **Propose a change to the toolkit.** A prompt, skill, agent, schema, or vocabulary change follows
+  the process below.
+
+Contributions keep the shared toolkit neutral about models and harnesses. Name a product only as
+an example or as the setup you tested, and make sure the step you describe can be carried out from
+the written instructions alone. See [GOVERNANCE.md](GOVERNANCE.md).
+
 ## The one gate: the generalizable-versus-domain test
 
 Every pull request answers one question before anything else:

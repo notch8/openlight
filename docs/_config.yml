@@ -1,0 +1,36 @@
+# GitHub Pages configuration for the OpenLight documentation site.
+#
+# GitHub builds this folder with Jekyll on its own servers. There is no build step to run and
+# nothing to install: edit a Markdown file in docs/, merge it, and the site updates.
+# To turn the site on: repository Settings > Pages > "Deploy from a branch" > main, /docs.
+
+title: OpenLight
+description: >-
+  An open toolkit that helps librarians and archivists draft, review, and own
+  AI-assisted descriptive metadata. Model-neutral, harness-neutral, and maintained
+  with the people who use it.
+
+# Used by the page layout for "view on GitHub" links, and to point links that leave the
+# docs/ folder (schemas, skills, prompts, CONTRIBUTING) at the repository.
+repo_url: https://github.com/notch8/openlight
+repo_branch: main
+
+markdown: kramdown
+kramdown:
+  input: GFM
+
+# Every page uses the one layout in _layouts/default.html unless it says otherwise.
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+
+# Markdown files are published as pages; do not also publish the raw .md copies.
+optional_front_matter:
+  remove_originals: true
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor

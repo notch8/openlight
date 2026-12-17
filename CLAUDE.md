@@ -1,10 +1,11 @@
-# CLAUDE.md: Openlight
+# CLAUDE.md: OpenLight
 
-Guidance for Claude Code operating this toolkit. It governs both the shared repository (this repo)
+Guidance for the AI assistant operating this toolkit, in whichever harness it runs. Claude Code
+loads this file on its own; other harnesses are directed here from [AGENTS.md](AGENTS.md). It governs both the shared repository (this repo)
 and the adjacent institution workspace where the works and local context live. Read it before
 running any stage.
 
-> **Openlight**: the open, Apache-2.0, Notch8-stewarded toolkit
+> **OpenLight**: the open, Apache-2.0, Notch8-stewarded toolkit
 > for AI-assisted descriptive metadata generation of digitized cultural-heritage works, with a
 > human-in-the-loop improvement loop. It is the implementation of the architecture in
 > [docs/architecture.md](docs/architecture.md).
@@ -90,7 +91,7 @@ it. See [docs/models-and-cost.md](docs/models-and-cost.md).
 ## The improvement loop
 
 On a small sample, raise per-record pass rate above the institution's review-policy threshold (for
-example Oregon State's roughly 90% needs-no-modification bar) before scaling. A frontier model
+example a roughly 90% needs-no-modification bar) before scaling. A frontier model
 orchestrates and refines prompts; cost-effective models do the volume generation; humans review;
 pass rate and clustered failures flow back; the frontier model refines and classifies each change as
 a generalized improvement (contribute upstream) or a domain customization (stays in `overrides/`).

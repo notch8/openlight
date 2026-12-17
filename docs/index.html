@@ -1,0 +1,535 @@
+---
+title: OpenLight, in pictures
+description: A visual overview of OpenLight. How AI-drafted description fits into a metadata team's workflow, what the cataloguer sees, and who stays in charge.
+wide: true
+---
+
+<header class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow">An open toolkit for descriptive metadata</div>
+      <h1 style="margin-top:10px">OpenLight, in pictures</h1>
+      <p class="lede" style="margin-top:18px">OpenLight helps librarians and archivists open more of their collections to the public. An AI model prepares a first draft of each description, and the cataloguer reviews, corrects, and signs off on every record. This page shows how that fits into a metadata team's work. No command line assumed.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="{{ '/getting-started.html' | relative_url }}">Get started</a>
+        <a class="btn" href="{{ '/best-practices.html' | relative_url }}">Best practices</a>
+        <a class="btn" href="{{ '/sharing.html' | relative_url }}">Share what you learn</a>
+      </div>
+      <div class="hero-meta"><span>Reading time: about twelve minutes</span><span>Apache 2.0</span></div>
+    </div>
+    <svg class="art" viewBox="0 0 380 300" role="img" aria-label="A stack of undescribed items on the left becomes a described record on the right, with a cataloguer's check mark in the middle">
+      <defs>
+        <marker id="hero-ah" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--ink-mute)"/></marker>
+      </defs>
+      <g transform="translate(18,60)">
+        <rect x="14" y="14" width="96" height="120" rx="6" fill="var(--mist)" stroke="var(--line)"/>
+        <rect x="7" y="7" width="96" height="120" rx="6" fill="var(--mist)" stroke="var(--line)"/>
+        <rect x="0" y="0" width="96" height="120" rx="6" fill="var(--panel)" stroke="var(--line)"/>
+        <rect x="10" y="10" width="76" height="56" rx="3" fill="var(--teal-soft)"/>
+        <path d="M14 60 L36 38 L52 52 L64 42 L82 60 Z" fill="var(--teal)" opacity=".7"/>
+        <circle cx="70" cy="24" r="6" fill="var(--amber)"/>
+        <rect x="10" y="76" width="62" height="6" rx="3" fill="var(--line)"/>
+        <rect x="10" y="88" width="48" height="6" rx="3" fill="var(--line)"/>
+        <rect x="10" y="100" width="70" height="6" rx="3" fill="var(--line)"/>
+        <text x="48" y="150" text-anchor="middle" font-family="var(--sans)" font-size="12" font-weight="700" fill="var(--ink-mute)" letter-spacing="1">UNDESCRIBED</text>
+      </g>
+      <path d="M140 120 C 165 120, 165 120, 186 120" stroke="var(--ink-mute)" stroke-width="2" fill="none" marker-end="url(#hero-ah)"/>
+      <circle cx="212" cy="120" r="22" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="2"/>
+      <path d="M202 120 L209 127 L223 112" stroke="var(--amber)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="212" y="160" text-anchor="middle" font-family="var(--sans)" font-size="12" font-weight="700" fill="var(--amber)" letter-spacing="1">YOU DECIDE</text>
+      <path d="M238 120 C 258 120, 258 120, 272 120" stroke="var(--ink-mute)" stroke-width="2" fill="none" marker-end="url(#hero-ah)"/>
+      <g transform="translate(280,60)">
+        <rect x="0" y="0" width="96" height="120" rx="6" fill="var(--panel)" stroke="var(--teal)" stroke-width="2"/>
+        <rect x="10" y="10" width="76" height="40" rx="3" fill="var(--teal-soft)"/>
+        <path d="M14 46 L36 28 L52 40 L64 32 L82 46 Z" fill="var(--teal)" opacity=".7"/>
+        <rect x="10" y="60" width="50" height="6" rx="3" fill="var(--ink-soft)"/>
+        <circle cx="80" cy="63" r="4" fill="var(--good)"/>
+        <rect x="10" y="74" width="60" height="6" rx="3" fill="var(--ink-soft)"/>
+        <circle cx="80" cy="77" r="4" fill="var(--good)"/>
+        <rect x="10" y="88" width="40" height="6" rx="3" fill="var(--ink-soft)"/>
+        <circle cx="80" cy="91" r="4" fill="var(--warn)"/>
+        <rect x="10" y="102" width="56" height="6" rx="3" fill="var(--ink-soft)"/>
+        <circle cx="80" cy="105" r="4" fill="var(--good)"/>
+        <text x="48" y="150" text-anchor="middle" font-family="var(--sans)" font-size="12" font-weight="700" fill="var(--teal)" letter-spacing="1">DISCOVERABLE</text>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<!-- WHAT IT IS FOR -->
+<section id="purpose">
+  <div class="sec-head">
+    <div>
+      <div class="eyebrow">What OpenLight is for</div>
+      <h2>Access and stewardship, with librarians in charge</h2>
+    </div>
+    <p class="lede">A work that has been digitized and has no description cannot be found. Description is skilled professional work, and most institutions hold more digitized material than their staff have hours to describe. OpenLight exists to help the people who do that work reach more of it, and to help them understand and direct the AI tools involved.</p>
+  </div>
+  <div class="cast">
+    <div class="tile">
+      <svg class="glyph" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="22" cy="15" r="7"/><path d="M8 38c0-8 6-13 14-13s14 5 14 13"/><path d="M29 31l3 3 6-7"/></svg>
+      <h3>The cataloguer decides</h3>
+      <p>The model drafts. A person accepts, edits, or rejects every value, and nothing reaches the repository until a cataloguer has signed off. Professional judgment is the part of the work OpenLight is built around.</p>
+    </div>
+    <div class="tile">
+      <svg class="glyph" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 10h14a4 4 0 0 1 4 4v22a4 4 0 0 0-4-4H6z"/><path d="M38 10H26a4 4 0 0 0-4 4v22a4 4 0 0 1 4-4h12z"/></svg>
+      <h3>It builds AI literacy</h3>
+      <p>Every instruction the model follows is a plain-text file you can open, read, and change. Working with OpenLight teaches how prompts, models, and settings shape results, which is knowledge that stays with your team.</p>
+    </div>
+    <div class="tile">
+      <svg class="glyph" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="22" r="6"/><circle cx="32" cy="10" r="5"/><circle cx="32" cy="34" r="5"/><path d="M17 19l10-6M17 25l10 6"/></svg>
+      <h3>No single model or tool</h3>
+      <p>OpenLight is a set of instructions, and the model that follows them is a setting you choose, including models that run on your own machines. The program you talk to can change as well. Librarians and users maintain the project to keep it that way.</p>
+    </div>
+    <div class="tile">
+      <svg class="glyph" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 30V14a3 3 0 0 1 3-3h22a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H18l-10 8z"/><path d="M15 18h14M15 23h9"/></svg>
+      <h3>Shared in the open</h3>
+      <p>Prompts, model choices, settings, and results are meant to be compared. The project keeps a place for institutions to post what they tried and what happened, including the runs that went poorly.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 1. TODAY -->
+<section id="today">
+  <div class="sec-head">
+    <div>
+      <div class="eyebrow">1 · The work as it stands</div>
+      <h2>Your workflow today</h2>
+    </div>
+    <p class="lede">Describing an item you have never seen means looking closely, interpreting what is there, and choosing the words and headings people will search by. That takes training and time, and it is the reason a description can be trusted. Digitization usually produces files faster than any team can describe them, so items wait.</p>
+  </div>
+  <div class="flow">
+    <div class="step"><div class="who">Digitization or accession</div><div class="what">Scans and born-digital files arrive</div><p class="note">Photographs, documents, audio, video, maps. Often a folder of image files and a bare filename.</p></div>
+    <div class="step"><div class="who">Waiting</div><div class="what">Items sit in folders and a tracking spreadsheet</div><p class="note">Maybe with an accession number, a box label, a donor note.</p></div>
+    <div class="step person"><div class="who">Cataloguer</div><div class="what">Describe each item from a blank record</div><p class="note">Look, interpret, write the title and description, estimate a date, choose subjects and genre, identify people and places.</p></div>
+    <div class="step person"><div class="who">Cataloguer</div><div class="what">Look up the headings</div><p class="note">Confirm each subject, name, and genre term against LCSH, LCNAF, AAT, VIAF.</p></div>
+    <div class="step person"><div class="who">Cataloguer</div><div class="what">Enter the record for import</div><p class="note">One row per work, one column per field, in the format your repository takes.</p></div>
+    <div class="step"><div class="who">Import tool</div><div class="what">Load into the repository</div><p class="note">The importer reads the records, attaches the files, creates the works.</p></div>
+    <div class="step"><div class="who">Repository</div><div class="what">The public can find and use it</div><p class="note">Searchable, browsable, part of its collection.</p></div>
+  </div>
+  <div class="legend"><span><i style="background:var(--amber-soft);border-color:var(--amber)"></i>Professional work done by a cataloguer. OpenLight offers support at these three steps.</span><span><i style="background:var(--panel)"></i>Steps that stay exactly as they are</span></div>
+</section>
+
+<!-- 2. WITH OPENLIGHT -->
+<section id="with">
+  <div class="sec-head">
+    <div>
+      <div class="eyebrow">2 · The same chain, with a draft to start from</div>
+      <h2>Your workflow with OpenLight</h2>
+    </div>
+    <p class="lede">OpenLight prepares a first draft of the record, checks the proposed headings against the authority files, and formats the records a cataloguer has approved. The cataloguer's step stays at the center. It begins from a draft with the uncertain parts already pointed out, and every value is still theirs to accept, edit, or reject.</p>
+  </div>
+  <div class="flow">
+    <div class="step same"><div class="who">Digitization or accession</div><div class="what">Scans and born-digital files arrive</div><p class="note">Same as today.</p></div>
+    <div class="step new"><div class="who">OpenLight · draft</div><div class="what">Draft a first-pass record for each item</div><p class="note">Title, description, date, type, genre, subjects, names. Every value carries a confidence level and the reason behind it. Unknowns stay blank.</p></div>
+    <div class="step new"><div class="who">OpenLight · lookup</div><div class="what">Check the proposed headings</div><p class="note">A lookup against id.loc.gov, Getty, FAST, and VIAF confirms terms or marks them for you to decide.</p></div>
+    <div class="step person"><div class="who">Cataloguer · review and decide</div><div class="what">Review the draft, flagged parts first</div><p class="note">Confirm the well-evidenced values. Spend your time on the low-confidence fields, unconfirmed headings, and anything routed to a person. Accept, edit, or reject each value, then sign off.</p></div>
+    <div class="step new"><div class="who">OpenLight · format</div><div class="what">Write the import file</div><p class="note">Only records a cataloguer has signed off on, in the same format you use today.</p></div>
+    <div class="step same"><div class="who">Import tool</div><div class="what">Load into the repository</div><p class="note">Same as today.</p></div>
+    <div class="step same"><div class="who">Repository</div><div class="what">The public can find and use it</div><p class="note">Same as today, with a note on each record disclosing that AI assisted and a person finalized it.</p></div>
+  </div>
+  <div class="legend">
+    <span><i style="background:var(--teal-tint);border-color:var(--teal)"></i>Prepared by OpenLight for the cataloguer</span>
+    <span><i style="background:var(--amber-soft);border-color:var(--amber)"></i>The cataloguer's judgment, applied to a draft</span>
+    <span><i style="background:var(--panel);opacity:.7"></i>Unchanged from today</span>
+  </div>
+  <div class="callout">
+    <p><strong>What does not change.</strong> Your repository and your import process stay as they are. OpenLight's last step writes the same kind of file you would build by hand today (a Bulkrax CSV for Hyku or Hyrax, and other formats for DSpace, Islandora, or ArchivesSpace). If you stopped using OpenLight tomorrow, the records already in your repository would read like any others, apart from the disclosure note.</p>
+  </div>
+</section>
+
+<!-- 3. CAST -->
+<section id="cast">
+  <div class="sec-head">
+    <div>
+      <div class="eyebrow">3 · Who does what</div>
+      <h2>Five names, five different jobs</h2>
+    </div>
+    <p class="lede">These get mentioned together, and it is easy to hear them as one blur of software. They are separate things with separate jobs. Two you already have. One is a set of written instructions. One drafts text. One is the window you talk to.</p>
+  </div>
+  <div class="cast five">
+    <div class="tile">
+      <svg class="glyph" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="8" width="34" height="30" rx="2"/><path d="M5 18h34M5 28h34M13 8v30M22 8v30M31 8v30"/></svg>
+      <h3>Your repository</h3>
+      <p class="role">The stacks and the reading room.</p>
+      <p>Where finished works and their metadata live, and where the public finds them. OpenLight never writes into the repository directly and never changes how it works.</p>
+      <p class="screen"><b>On your screen:</b> the repository you already use.</p>
+    </div>
+    <div class="tile">
+      <svg class="glyph" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 30h36M8 30V16h28v14M22 6v18M15 17l7 7 7-7"/><path d="M4 30v6h36v-6"/></svg>
+      <h3>Your import tool</h3>
+      <p class="role">The loading dock.</p>
+      <p>Takes a file of records plus the digital objects and brings them into the repository. OpenLight's final output is an import-ready file built to your field mapping.</p>
+      <p class="screen"><b>On your screen:</b> the importer you already use, with a file prepared from records you approved.</p>
+    </div>
+    <div class="tile focus">
+      <svg class="glyph" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 6h24a2 2 0 0 1 2 2v30l-6-4-6 4-6-4-6 4V8a2 2 0 0 1 2-2z"/><path d="M13 14h14M13 20h14M13 26h9"/></svg>
+      <h3>OpenLight</h3>
+      <p class="role">The procedures binder.</p>
+      <p>A set of written instructions, checklists, and record templates that tell an AI assistant how to draft description the way a cataloguer would: which fields, which vocabularies, what to do when unsure. Open source, and tuned locally by your team.</p>
+      <p class="screen"><b>On your screen:</b> plain-text files you can read. A folder of results.</p>
+    </div>
+    <div class="tile">
+      <svg class="glyph" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="22" cy="22" r="14"/><path d="M22 12v6M22 26v6M12 22h6M26 22h6"/><circle cx="22" cy="22" r="3"/></svg>
+      <h3>The model</h3>
+      <p class="role">The drafting assistant.</p>
+      <p>Looks at an image or document and writes the first pass. It may propose a subject heading and is never allowed to confirm one; a separate lookup against the authority files does that. Which model is used is a setting, and it can be one that runs entirely on your own machines.</p>
+      <p class="screen"><b>On your screen:</b> nothing directly. Its work shows up as draft values with confidence marks.</p>
+    </div>
+    <div class="tile">
+      <svg class="glyph" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="8" width="36" height="24" rx="3"/><path d="M12 16l6 4-6 4M21 24h9M16 38h12"/></svg>
+      <h3>The harness</h3>
+      <p class="role">The desk you talk to.</p>
+      <p>A chat window on your computer that can read your folders and follow OpenLight's instructions. You type plain English, and it runs the steps and shows you tables and files. Claude Code is the harness OpenLight has been tested with so far. The harness is separate from the model and can be exchanged for another.</p>
+      <p class="screen"><b>On your screen:</b> a conversation. You ask; it answers with lists, tables, and files you can open.</p>
+    </div>
+  </div>
+
+  <div class="chain">
+    <svg viewBox="0 0 900 250" role="img" aria-label="Diagram: you talk to the harness, which follows OpenLight's instructions, calls the model and authority lookups, and writes an import file of signed-off records for your repository">
+      <defs>
+        <marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--ink-mute)"/></marker>
+        <marker id="ah2" markerWidth="8" markerHeight="8" refX="2" refY="4" orient="auto"><path d="M8,0 L0,4 L8,8 z" fill="var(--ink-mute)"/></marker>
+      </defs>
+      <rect class="box you" x="20" y="90" width="120" height="70" rx="10"/>
+      <text class="lbl" x="80" y="120" text-anchor="middle">You</text>
+      <text class="sub" x="80" y="140" text-anchor="middle">plain English</text>
+      <path class="arrow two" d="M148 125 H 182"/>
+      <rect class="box" x="190" y="90" width="140" height="70" rx="10"/>
+      <text class="lbl" x="260" y="120" text-anchor="middle">The harness</text>
+      <text class="sub" x="260" y="140" text-anchor="middle">the desk</text>
+      <path class="arrow" d="M338 125 H 372"/>
+      <rect class="box ol" x="380" y="80" width="160" height="90" rx="10"/>
+      <text class="lbl" x="460" y="112" text-anchor="middle">OpenLight</text>
+      <text class="sub" x="460" y="132" text-anchor="middle">seven written steps</text>
+      <text class="sub" x="460" y="150" text-anchor="middle">+ your local notes</text>
+      <rect class="box dim" x="390" y="8" width="140" height="48" rx="8"/>
+      <text class="lbl" x="460" y="29" text-anchor="middle" style="font-size:13px">The model</text>
+      <text class="sub" x="460" y="46" text-anchor="middle">drafts values</text>
+      <path class="arrow two dash" d="M460 64 V 74"/>
+      <rect class="box dim" x="390" y="194" width="140" height="48" rx="8"/>
+      <text class="lbl" x="460" y="215" text-anchor="middle" style="font-size:13px">Authority files</text>
+      <text class="sub" x="460" y="232" text-anchor="middle">id.loc.gov · Getty · VIAF</text>
+      <path class="arrow two dash" d="M460 176 V 186"/>
+      <path class="arrow" d="M548 125 H 582"/>
+      <rect class="box" x="590" y="90" width="110" height="70" rx="10"/>
+      <text class="lbl" x="645" y="120" text-anchor="middle">Import file</text>
+      <text class="sub" x="645" y="140" text-anchor="middle">signed-off records</text>
+      <path class="arrow" d="M708 125 H 742"/>
+      <rect class="box" x="750" y="90" width="130" height="70" rx="10"/>
+      <text class="lbl" x="815" y="120" text-anchor="middle">Your repository</text>
+      <text class="sub" x="815" y="140" text-anchor="middle">through your importer</text>
+    </svg>
+    <p class="chain-cap">Only the boxes in the middle are new. The two dashed connections are calls OpenLight makes on your behalf: the model proposes, the authority files confirm, and the final word on every value belongs to the cataloguer.</p>
+  </div>
+</section>
+
+<!-- 4. THE RECORD -->
+<section id="record">
+  <div class="sec-head">
+    <div>
+      <div class="eyebrow">4 · What lands on your desk</div>
+      <h2>A draft record, with its reasoning attached</h2>
+    </div>
+    <p class="lede">This is a real draft from the toolkit's worked example: ten public-domain objects from the Metropolitan Museum's Open Access collection, described from the image alone before anyone looked at the Met's own catalog record. Every value says how confident the draft is and why. Two values the cataloguer changed are shown with the edit.</p>
+  </div>
+  <div class="record">
+    <div class="card">
+      <div class="card-head"><span class="title">Landscape, signed Degas</span><span class="id">item 359362 · run-001</span></div>
+      <div class="tbl-scroll">
+      <table class="fields">
+        <thead><tr><th>Field</th><th>Draft value</th><th>Confidence</th><th>Why the draft says so</th></tr></thead>
+        <tbody>
+          <tr><td class="f">Title</td><td class="v">Landscape</td><td><span class="pill med">medium</span></td><td class="why">Generic descriptive title; no inscribed title visible.</td></tr>
+          <tr><td class="f">Description</td><td class="v">An atmospheric landscape of rolling hills with a pale winding path…</td><td><span class="pill high">high</span></td><td class="why">Directly visible in the image.</td></tr>
+          <tr><td class="f">Creator</td><td class="v">Edgar Degas<span class="edit"><span class="pill auth">heading to confirm</span></span></td><td><span class="pill high">high</span></td><td class="why">Signature "Degas" legible at lower left. Proposed as a name heading; the authority lookup confirms the LC form and URI.</td></tr>
+          <tr><td class="f">Date</td><td class="v">ca. 1890-1895<span class="edit">Cataloguer edited: <s>1890-1895</s> 1890-1893</span></td><td><span class="pill med">medium</span></td><td class="why">Stylistic estimate from Degas's landscape monotype series. Flagged as an estimate to verify.</td></tr>
+          <tr><td class="f">Type</td><td class="v">still image</td><td><span class="pill high">high</span></td><td class="why">Two-dimensional work on paper.</td></tr>
+          <tr><td class="f">Genre / form</td><td class="v">monotypes<span class="edit"><span class="pill auth">heading to confirm</span> AAT</span></td><td><span class="pill med">medium</span></td><td class="why">Surface and tonal handling consistent with a monotype process.</td></tr>
+          <tr><td class="f">Subjects</td><td class="v">Landscapes</td><td><span class="pill high">high</span></td><td class="why">Primary subject is a landscape view. LCSH form confirmed by lookup.</td></tr>
+          <tr><td class="f">Medium</td><td class="v">pastel over color monotype<span class="edit">Cataloguer edited: word order corrected</span></td><td><span class="pill med">medium</span></td><td class="why">From surface and handling; confirm by object examination.</td></tr>
+          <tr><td class="f">Photographer</td><td class="v"><span class="blank">left blank</span></td><td><span class="pill low">low</span></td><td class="why">Illustrative of the rule: no evidence in the work or source data, so the value is blank and the reason is recorded. A blank is preferred to a plausible guess.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+    <div class="side">
+      <div class="box">
+        <h3>Reading the marks</h3>
+        <div class="keyrow"><span class="pill high">high</span><span>directly evident. Confirm it.</span></div>
+        <div class="keyrow" style="margin-top:8px"><span class="pill med">medium</span><span>reasonable inference. Check it.</span></div>
+        <div class="keyrow" style="margin-top:8px"><span class="pill low">low</span><span>speculative. Must be checked.</span></div>
+        <div class="keyrow" style="margin-top:8px"><span class="pill auth">heading to confirm</span><span>the lookup could not settle it; you choose the authorized term.</span></div>
+      </div>
+      <div class="box flags">
+        <h3>Routed to a person</h3>
+        <ul>
+          <li>Attribution rests on the visible signature; confirm against the catalogue raisonné.</li>
+          <li>Confirm exact medium (monotype vs. pastel) from object examination.</li>
+          <li>Date is a stylistic estimate; verify.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>The disclosure note, written into the record</h3>
+        <p class="disclose">Descriptive metadata generated with the assistance of claude-opus-4-8 (system/metadata-generation@1.0.0) on 2026-06-21; reviewed and edited by a cataloguer on 2026-06-23.</p>
+        <p class="small muted" style="margin:10px 0 0">Modeled on the PCC's MARC 588 guidance. It names whichever model you used and travels into the repository with the record.</p>
+      </div>
+    </div>
+  </div>
+  <div class="callout" style="margin-top:28px">
+    <p><strong>How the ten-object sample came out.</strong> Object type was correct on all ten. Medium was a strong match on nine. Attributions were made only where a signature or imprint was visible, with none invented. The misses were concentrated in dates and one place estimate on objects with no inscribed date, and every one of those had been marked low or medium confidence. In this sample, the draft's uncertainty markers pointed at the values that needed a cataloguer most. Early testers have also found that a confidence mark reflects how much evidence the model had, which is a different thing from being right, so it guides the order of review and never stands in for it.</p>
+  </div>
+</section>
+
+<!-- 5. TRIAGE -->
+<section id="review">
+  <div class="sec-head">
+    <div>
+      <div class="eyebrow">5 · Your part</div>
+      <h2>Reviewing in the order that matters</h2>
+    </div>
+    <p class="lede">A cataloguer's attention is the scarcest thing in the process, so the review is sorted to spend it well. What most needs a person comes first, and the well-evidenced values come last. Every value still gets a verdict from you; nothing is approved on the model's say-so.</p>
+  </div>
+  <div class="triage">
+    <div class="bands" aria-label="Review order, top first">
+      <div class="band b1"><span class="n">1</span><div><div class="t">Flagged for a person</div><p class="d">Sensitive or culturally restricted material, reparative description, unidentified people the draft declined to name.</p></div><div class="bar"><i></i></div></div>
+      <div class="band b2"><span class="n">2</span><div><div class="t">Headings the lookup could not confirm</div><p class="d">You pick the authorized term and its identifier.</p></div><div class="bar"><i></i></div></div>
+      <div class="band b3"><span class="n">3</span><div><div class="t">Low-confidence values</div><p class="d">Grouped by field, so you can see whether it is the dates or the subjects that need the most attention.</p></div><div class="bar"><i></i></div></div>
+      <div class="band b4"><span class="n">4</span><div><div class="t">Medium-confidence values</div><p class="d">Reasonable inferences to check.</p></div><div class="bar"><i></i></div></div>
+      <div class="band b5"><span class="n">5</span><div><div class="t">High-confidence values</div><p class="d">Confirm these together. Each one is still recorded as your verdict.</p></div><div class="bar"><i></i></div></div>
+    </div>
+    <div>
+      <h3>Three verdicts per value</h3>
+      <div class="verdicts"><span class="a">Accept</span><span class="e">Edit</span><span class="r">Reject</span></div>
+      <p class="small">An edit keeps both the draft and your correction. That pair is what later shows which instruction produced a cluster of mistakes, so the fix goes to the cause.</p>
+      <h3 style="margin-top:22px">What the review looks like on screen</h3>
+      <p class="small">A table, grouped the way the bands are ordered. You can work through it in the harness, or have it written out as a spreadsheet with a link to each file and review there. Either way the verdicts flow back into the record and complete the disclosure note with your name and the date.</p>
+      <p class="say">Load the batch in output/telegrams. Show me only the fields marked low confidence or with a heading still to confirm, grouped by field, so I can see whether the dates or the subject headings need the most attention. Hide everything high-confidence for now.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6. THE LOOP -->
+<section id="loop">
+  <div class="sec-head">
+    <div>
+      <div class="eyebrow">6 · Earning trust before scale</div>
+      <h2>Nothing runs on the whole collection until a sample clears your bar</h2>
+    </div>
+    <p class="lede">A generic prompt does not describe your collection well on the first try. OpenLight expects that. It works on a small sample first, measures how many records needed no edit at all, fixes the instructions where the edits cluster, and only moves to the full collection once a fresh sample passes the threshold you set.</p>
+  </div>
+  <div class="loop-wrap">
+    <div>
+      <svg class="loop-svg" viewBox="0 0 520 520" role="img" aria-label="Seven-step loop: pick a sample, draft, you review, measure the pass rate, refine the instructions, confirm on a fresh sample, then run the whole collection">
+        <defs><marker id="lah" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--ink-mute)"/></marker></defs>
+        <circle class="ring" cx="240" cy="260" r="170"/>
+        <g transform="translate(240,90)"><circle class="node" r="34"/><text class="n" y="-4" text-anchor="middle">1</text><text class="l" y="14" text-anchor="middle">Sample</text></g>
+        <text class="s" x="240" y="34" text-anchor="middle">25 to 50 works, plus a second set kept aside</text>
+        <g transform="translate(387,175)"><circle class="node" r="34"/><text class="n" y="-4" text-anchor="middle">2</text><text class="l" y="14" text-anchor="middle">Draft</text></g>
+        <text class="s" x="430" y="140" text-anchor="start">OpenLight drafts</text>
+        <text class="s" x="430" y="155" text-anchor="start">every record</text>
+        <g transform="translate(387,345)"><circle class="node you" r="34"/><text class="n" y="-4" text-anchor="middle" style="fill:var(--amber)">3</text><text class="l" y="14" text-anchor="middle">Review</text></g>
+        <text class="s" x="430" y="345" text-anchor="start">you accept, edit,</text>
+        <text class="s" x="430" y="360" text-anchor="start">or reject each value</text>
+        <g transform="translate(240,430)"><circle class="node gate" r="34"/><text class="n" y="-4" text-anchor="middle">4</text><text class="l" y="14" text-anchor="middle">Measure</text></g>
+        <text class="s" x="240" y="488" text-anchor="middle">share of records that needed no edit,</text>
+        <text class="s" x="240" y="503" text-anchor="middle">against the threshold you set</text>
+        <g transform="translate(93,345)"><circle class="node" r="34"/><text class="n" y="-4" text-anchor="middle">5</text><text class="l" y="14" text-anchor="middle">Refine</text></g>
+        <text class="s" x="50" y="345" text-anchor="end">fix the instructions</text>
+        <text class="s" x="50" y="360" text-anchor="end">where edits cluster</text>
+        <g transform="translate(93,175)"><circle class="node" r="34"/><text class="n" y="-4" text-anchor="middle">6</text><text class="l" y="14" text-anchor="middle">Confirm</text></g>
+        <text class="s" x="50" y="140" text-anchor="end">re-run on the set</text>
+        <text class="s" x="50" y="155" text-anchor="end">kept aside</text>
+        <path class="arr" d="M268 111 A170 170 0 0 1 366 151"/>
+        <path class="arr" d="M400 208 A170 170 0 0 1 400 312"/>
+        <path class="arr" d="M366 369 A170 170 0 0 1 272 410"/>
+        <path class="arr" d="M208 410 A170 170 0 0 1 114 369"/>
+        <path class="arr" d="M80 312 A170 170 0 0 1 80 208"/>
+        <path class="arr" d="M114 151 A170 170 0 0 1 212 111"/>
+        <path class="arr exit" d="M240 260 L 240 300"/>
+        <g transform="translate(240,262)"><rect x="-78" y="-40" width="156" height="58" rx="10" fill="var(--teal)"/><text class="l" y="-16" text-anchor="middle" style="fill:#fff">7 · Run the collection</text><text class="s" y="4" text-anchor="middle" style="fill:#fff;opacity:.9">once the kept-aside set passes,</text><text class="s" y="16" text-anchor="middle" style="fill:#fff;opacity:.9">with sampled review</text></g>
+      </svg>
+      <ol class="loop-list">
+        <li><b>Sample.</b> Pick 25 to 50 representative works. Set a second, separate set aside.</li>
+        <li><b>Draft.</b> OpenLight drafts every record in the sample.</li>
+        <li><b>Review.</b> You accept, edit, or reject each value.</li>
+        <li><b>Measure.</b> What share of records needed no edit at all, against the threshold you set?</li>
+        <li><b>Refine.</b> Fix the instructions where the edits cluster. Repeat from step 2 if needed.</li>
+        <li><b>Confirm.</b> Re-run on the set kept aside, which the fixes were never tuned against.</li>
+        <li><b>Run the collection.</b> Only once the kept-aside set clears the bar, and then with sampled review.</li>
+      </ol>
+    </div>
+    <div class="prose">
+      <h3>You set the bar</h3>
+      <p>The threshold is one number: the share of records that need no modification. Some institutions work to roughly ninety percent. Below the line, an institution's own policy usually calls for full review of every record. Above it, sampled review becomes defensible, and that is the point at which more of the collection can reach the public.</p>
+      <h3 style="margin-top:20px">Why the bar is strict</h3>
+      <p>"Needs no edit" is a property of the whole record. If a record has ten required fields and each is right ninety-five percent of the time, only about six records in ten come through untouched. To clear nine in ten, each field has to be right about ninety-nine percent of the time. Closing that gap is the work the loop does, which is why a first round is best read as a diagnosis.</p>
+      <h3 style="margin-top:20px">Confidence is checked, too</h3>
+      <p>Across rounds the loop watches whether the values marked high confidence are in fact the ones you accept. If a field keeps getting edited while claiming to be sure, the instructions for that field are the problem, and that is what gets fixed.</p>
+    </div>
+  </div>
+  <div class="gate">
+    <div>
+      <h3>Ten fields at 95% each</h3>
+      <p class="small" style="margin:0">Each dot is one record out of one hundred. Filled dots came through with no edit. Ten fields, each independently right 95% of the time, leaves about 60 of 100 records untouched. To reach 90 untouched, each field needs to be right about 99% of the time.</p>
+    </div>
+    <div>
+      <div class="dots" aria-label="Sixty of one hundred records pass untouched">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        <i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i>
+        <i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i>
+        <i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i>
+        <i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i>
+      </div>
+      <p class="dots-cap"><b>60</b> untouched · <b>40</b> needed at least one edit</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7. GROWING INTO IT -->
+<section id="grow">
+  <div class="sec-head">
+    <div>
+      <div class="eyebrow">7 · Growing into it</div>
+      <h2>Four rungs, at your pace</h2>
+    </div>
+    <p class="lede">Nobody has to start at the keyboard. The first rung is reviewing a table. The last is shaping the tool itself. Each rung is a real, useful place to stand, and a team can spread across them: one person reviews, another runs batches, a third keeps the house-style notes current.</p>
+  </div>
+  <div class="ladder">
+    <div class="rung">
+      <div class="when">Rung 1</div>
+      <h3>Review only</h3>
+      <p>A colleague runs the drafting. You get a review table sorted flagged-first and mark each value accept, edit, or reject. You never open the harness.</p>
+      <p class="screen"><b>On your screen:</b> a spreadsheet or a shared table. The same judgment you apply today, applied to a draft.</p>
+    </div>
+    <div class="rung">
+      <div class="when">Rung 2</div>
+      <h3>Run the review yourself</h3>
+      <p>You open the harness and ask for the batch in plain English. It reads the drafts, builds the sorted view, records your verdicts, and computes the pass rate when you are done.</p>
+      <p class="say">Load run-003. Show me the records with anything flagged for a person first, then the subject headings still to confirm. Then give me the pass rate for the batch.</p>
+    </div>
+    <div class="rung">
+      <div class="when">Rung 3</div>
+      <h3>Teach it your house style</h3>
+      <p>You write plain-text notes into a local folder that the draft always reads: how long a description runs, which vocabularies you use, what a term means in a particular collection, a few finished records you consider exemplary.</p>
+      <p class="say" style="white-space:pre-wrap">Add to our house-style notes: descriptions are two sentences and describe what is depicted, not the object's condition. Use LCSH, not FAST. In the athletics photographs, "the stadium" means the main campus stadium unless the image shows otherwise.</p>
+    </div>
+    <div class="rung">
+      <div class="when">Rung 4</div>
+      <h3>Shape the tool</h3>
+      <p>When the loop proposes a fix, you decide where it belongs. A better way to estimate dates would help any library, so it goes back to the shared OpenLight for everyone. A rule about your athletics photographs stays in your local overrides. The judgment is yours, and so is a seat among the project's maintainers if you want one.</p>
+      <p class="screen"><b>On your screen:</b> a short list of proposed changes, each with its reason and a "shared or local?" question you answer.</p>
+    </div>
+  </div>
+  <div class="callout" style="margin-top:28px">
+    <p><strong>On the word "prompt."</strong> Everything OpenLight tells the model is written in ordinary English in files you can open and read. "Editing the prompts" means editing a document that says things like "if you cannot determine a value from the work, leave it blank and say why." It is closer to revising a cataloging procedures manual than to programming, and the people best placed to revise it are the people who know the collection.</p>
+  </div>
+</section>
+
+<!-- 8. RULES -->
+<section id="rules">
+  <div class="sec-head">
+    <div>
+      <div class="eyebrow">8 · The ground rules</div>
+      <h2>What the draft is never allowed to do</h2>
+    </div>
+    <p class="lede">These hold in every run, at every institution, with every model, and they cannot be turned off locally. They are what a cataloguer can rely on when reading a draft.</p>
+  </div>
+  <div class="rules">
+    <div class="rule"><span class="k">1</span><div><b>Never fabricate.</b><p>If a value cannot be determined from the work or its source data, the field is left blank and the reason is recorded. A blank is correct; a plausible guess is a defect.</p></div></div>
+    <div class="rule"><span class="k">2</span><div><b>Confidence on every value.</b><p>High, medium, or low, with the basis stated. When in doubt, low.</p></div></div>
+    <div class="rule"><span class="k">3</span><div><b>Propose headings, never invent identifiers.</b><p>The draft suggests a term. A separate lookup against the authority files confirms it or hands it to you.</p></div></div>
+    <div class="rule"><span class="k">4</span><div><b>Separate what a work is from what it depicts.</b><p>A photograph of a building is a photograph. The building is a subject.</p></div></div>
+    <div class="rule"><span class="k">5</span><div><b>Do not name unidentified people.</b><p>Describe role, clothing, and setting, and flag the record for a person to identify.</p></div></div>
+    <div class="rule"><span class="k">6</span><div><b>Route sensitive material to a person.</b><p>Potentially harmful, culturally restricted, or reparative-description cases are flagged, never resolved by the draft.</p></div></div>
+    <div class="rule"><span class="k">7</span><div><b>Describe in collection context.</b><p>The collection, series, and parent travel with the item as evidence and are preserved on export, so hierarchy is not flattened into isolated items.</p></div></div>
+    <div class="rule"><span class="k">8</span><div><b>Provenance and disclosure on every record.</b><p>Which model, which version of the instructions, what date, who reviewed. Nothing exports until a cataloguer has signed off.</p></div></div>
+  </div>
+</section>
+
+<!-- 9. WHERE THINGS LIVE -->
+<section id="where">
+  <div class="sec-head">
+    <div>
+      <div class="eyebrow">9 · Where everything lives</div>
+      <h2>Two folders, side by side</h2>
+    </div>
+    <p class="lede">The shared toolkit and your institution's material never mix. One folder is the community's procedures manual. The other is yours alone and holds your works, your notes, your review history, and your finished records. Your folder always wins when the two disagree.</p>
+  </div>
+  <div class="folders">
+    <div class="folder shared">
+      <div class="tab"><span>openlight</span><small>shared · open source · community-maintained</small></div>
+      <ul>
+        <li><code>prompts/</code><span>The written instructions the model follows.</span></li>
+        <li><code>skills/</code><span>The pipeline steps, each a readable procedure.</span></li>
+        <li><code>schemas/</code><span>The shape of a record, a review, a run.</span></li>
+        <li><code>docs/</code><span>These pages, plus the design and reference documents.</span></li>
+        <li><code>community/</code><span>Runs that institutions have shared: prompts, models, settings, results.</span></li>
+      </ul>
+      <div class="foot">Improvements that would help any library go here, as contributions. Apache 2.0.</div>
+    </div>
+    <div class="folder yours">
+      <div class="tab"><span>yourlibrary-metadata</span><small>yours · private · never shared</small></div>
+      <ul>
+        <li><code>works/</code><span>The digital objects being described. They stay on your infrastructure.</span></li>
+        <li><code>context/</code><span>Collection scope, house style, exemplar records, donor notes.</span></li>
+        <li><code>overrides/</code><span>Your local adjustments to the shared instructions.</span></li>
+        <li><code>runs/</code><span>Every batch, every review verdict, the pass-rate history.</span></li>
+        <li><code>output/</code><span>Signed-off records and the import files built from them.</span></li>
+      </ul>
+      <div class="foot">Nothing here flows into the shared toolkit unless you choose to share it. For a collection that cannot leave the building, the model can be one that runs on your own machines, and the run log records which model was used.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. FIRST SESSION -->
+<section id="first">
+  <div class="sec-head">
+    <div>
+      <div class="eyebrow">10 · A first working session</div>
+      <h2>What trying it involves</h2>
+    </div>
+    <p class="lede">One collection, a small sample, and an afternoon of review. The goal of a first session is a number you can look at together, and a decision about whether to keep going. Nothing runs on the full collection.</p>
+  </div>
+  <div class="session">
+    <div class="step"><div class="who">Together</div><div class="what">Pick one collection and 25 to 50 works</div><p class="note">A mix of the easy and the awkward. Set a second handful aside, unseen.</p></div>
+    <div class="step"><div class="who">Together</div><div class="what">Write the profile</div><p class="note">Your target fields, your vocabularies, your house style, your threshold. Plain English, an hour or two.</p></div>
+    <div class="step new"><div class="who">OpenLight</div><div class="what">Draft the sample</div><p class="note">Stop after the first 25 and sanity-check before drafting more.</p></div>
+    <div class="step person"><div class="who">You</div><div class="what">Review it</div><p class="note">Flagged first, confident last. Accept, edit, reject.</p></div>
+    <div class="step"><div class="who">Together</div><div class="what">Read the numbers</div><p class="note">Pass rate against your bar. Where the edits clustered. Whether the confidence marks pointed at the right places.</p></div>
+    <div class="step"><div class="who">You</div><div class="what">Decide</div><p class="note">Refine and go again, or stop. Either way you keep the profile, the notes, and the reviewed records.</p></div>
+  </div>
+</section>
+
+<!-- NEXT -->
+<section id="next">
+  <div class="sec-head">
+    <div>
+      <div class="eyebrow">Where to go from here</div>
+      <h2>Three next steps</h2>
+    </div>
+    <p class="lede">The written guides assume no programming background. They were drafted from early pilot sessions with metadata librarians and are meant to be corrected and extended by the people who use them.</p>
+  </div>
+  <div class="next">
+    <a class="tile" href="{{ '/getting-started.html' | relative_url }}">
+      <h3>Get started</h3>
+      <p>A step-by-step lesson: install an editor and a harness, set up your two folders, and run a first small sample.</p>
+      <p class="go">Open the lesson</p>
+    </a>
+    <a class="tile" href="{{ '/best-practices.html' | relative_url }}">
+      <h3>Best practices</h3>
+      <p>What early testers learned about sessions, prompts, model choice, review, and working with audio, video, and PDFs.</p>
+      <p class="go">Read the practices</p>
+    </a>
+    <a class="tile" href="{{ '/sharing.html' | relative_url }}">
+      <h3>Share what you learn</h3>
+      <p>Post the prompt, model, settings, and results from a run, and read what other institutions have tried.</p>
+      <p class="go">See how to share</p>
+    </a>
+  </div>
+</section>
